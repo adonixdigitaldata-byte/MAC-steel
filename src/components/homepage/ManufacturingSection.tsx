@@ -79,13 +79,16 @@ function MfgCanvas({
   progressRef,
   isMobile,
   reducedMotion,
+  isVisible,
 }: {
   progressRef: React.MutableRefObject<number>;
   isMobile: boolean;
   reducedMotion: boolean;
+  isVisible: boolean;
 }) {
   return (
     <Canvas
+      frameloop={isVisible ? "always" : "never"}
       dpr={[1, isMobile ? 1.5 : 2]}
       camera={{ position: [2.0, 1.3, 5.6], fov: isMobile ? 46 : 36, near: 0.5, far: 35 }}
       gl={{
@@ -130,6 +133,8 @@ export default function ManufacturingSection({ locale }: ManufacturingSectionPro
   const [isMobile,      setIsMobile]      = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [mounted,       setMounted]       = useState(false);
+  const [isVisible,     setIsVisible]     = useState(true);
+  const canvasWrapRef                     = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -142,7 +147,18 @@ export default function ManufacturingSection({ locale }: ManufacturingSectionPro
     const onMq = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
     mq.addEventListener("change", onMq);
 
+    const el = canvasWrapRef.current;
+    let observer: IntersectionObserver | undefined;
+    if (el && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        ([entry]) => setIsVisible(entry.isIntersecting),
+        { root: null, rootMargin: "100px", threshold: 0 }
+      );
+      observer.observe(el);
+    }
+
     return () => {
+      observer?.disconnect();
       window.removeEventListener("resize", checkMobile);
       mq.removeEventListener("change", onMq);
     };
@@ -203,12 +219,13 @@ export default function ManufacturingSection({ locale }: ManufacturingSectionPro
       <section className="sticky top-0 h-[100svh] bg-[#122A27] text-bone overflow-hidden border-b border-carbon-border">
 
         {/* ── Full bleed 3D canvas background — Desktop ONLY (Zero 3D on mobile) ── */}
-        <div className="hidden md:block absolute inset-0 z-0">
+        <div ref={canvasWrapRef} className="hidden md:block absolute inset-0 z-0">
           {mounted && !isMobile && (
             <MfgCanvas
               progressRef={progressRef}
               isMobile={isMobile}
               reducedMotion={reducedMotion}
+              isVisible={isVisible}
             />
           )}
         </div>

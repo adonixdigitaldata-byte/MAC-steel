@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Locale } from "@/config/locales";
 import { Container, Section } from "@/components/ui/Container";
@@ -6,6 +8,7 @@ import SectionHeader from "@/components/layout/SectionHeader";
 import TechnicalLabel from "@/components/ui/TechnicalLabel";
 import IconArrow from "@/components/ui/IconArrow";
 import { DisplayM, BodyText, MetaText } from "@/components/ui/Typography";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 
 interface CompanySectionProps {
   locale: Locale;
@@ -13,6 +16,41 @@ interface CompanySectionProps {
 
 export default function CompanySection({ locale }: CompanySectionProps) {
   const isRtl = locale === "ar";
+  const specBoxRef = useRef<HTMLDivElement>(null);
+  const [capacityCount, setCapacityCount] = useState(12000);
+  const [traceabilityCount, setTraceabilityCount] = useState(100);
+  const hasCountedRef = useRef(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches || typeof IntersectionObserver === "undefined") return;
+
+    const el = specBoxRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasCountedRef.current) {
+          hasCountedRef.current = true;
+          observer.disconnect();
+          const start = performance.now();
+          const duration = 900;
+          const tick = (now: number) => {
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            setCapacityCount(Math.round(12000 * eased));
+            setTraceabilityCount(Math.round(100 * eased));
+            if (t < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <Section world="bone" id="company">
@@ -28,7 +66,7 @@ export default function CompanySection({ locale }: CompanySectionProps) {
         {/* Editorial Layout Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
           {/* Left Column: Big Editorial Statement + Plant Proof */}
-          <div className="lg:col-span-7 space-y-6">
+          <ScrollReveal className="lg:col-span-7 space-y-6">
             <DisplayM className="text-carbon leading-snug">
               {isRtl
                 ? "نحن نصنع المكونات الفولاذية الصلبة التي تشكل الأسس المتينة للمشاريع الكبرى."
@@ -42,7 +80,7 @@ export default function CompanySection({ locale }: CompanySectionProps) {
             </BodyText>
 
             {/* Certified Fabrication & Quality Framework */}
-            <div className="border border-bone-border bg-bone-surface p-4 sm:p-5 font-tech text-xs space-y-3 mt-4 text-carbon shadow-sm">
+            <div ref={specBoxRef} className="border border-bone-border bg-bone-surface p-4 sm:p-5 font-tech text-xs space-y-3 mt-4 text-carbon shadow-sm">
               <div className="flex items-center justify-between border-b border-bone-border/60 pb-2">
                 <TechnicalLabel variant="copper">PLANT SPECIFICATIONS & CERTIFICATION</TechnicalLabel>
                 <span className="text-[10px] text-accent-mineral font-bold">ISO 9001:2015</span>
@@ -50,7 +88,7 @@ export default function CompanySection({ locale }: CompanySectionProps) {
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1 text-[11px]">
                 <div>
                   <span className="text-accent-mineral block text-[9px]">CAPACITY</span>
-                  <span className="font-bold text-carbon">12,000 MT / YEAR</span>
+                  <span className="font-bold text-carbon">{capacityCount.toLocaleString("en-US")} MT / YEAR</span>
                 </div>
                 <div>
                   <span className="text-accent-mineral block text-[9px]">METALLURGY</span>
@@ -58,7 +96,7 @@ export default function CompanySection({ locale }: CompanySectionProps) {
                 </div>
                 <div>
                   <span className="text-accent-mineral block text-[9px]">TRACEABILITY</span>
-                  <span className="font-bold text-carbon">100% HEAT LOT</span>
+                  <span className="font-bold text-carbon">{traceabilityCount}% HEAT LOT</span>
                 </div>
               </div>
             </div>
@@ -75,10 +113,10 @@ export default function CompanySection({ locale }: CompanySectionProps) {
                 </span>
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: 3 Strategic Pillars */}
-          <div className="lg:col-span-5 space-y-6 border-t lg:border-t-0 lg:border-s border-bone-border pt-8 lg:pt-0 lg:ps-8">
+          <ScrollReveal delay={120} className="lg:col-span-5 space-y-6 border-t lg:border-t-0 lg:border-s border-bone-border pt-8 lg:pt-0 lg:ps-8">
             <div className="space-y-2 border-b border-bone-border/60 pb-5 group hover:ps-1 transition-all">
               <MetaText className="text-accent-copper block font-bold">01 / MATERIALITY</MetaText>
               <h4 className="font-body text-base font-semibold text-carbon">
@@ -114,7 +152,7 @@ export default function CompanySection({ locale }: CompanySectionProps) {
                   : "Components engineered for subterranean and heavy structural environments."}
               </p>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </Container>
     </Section>

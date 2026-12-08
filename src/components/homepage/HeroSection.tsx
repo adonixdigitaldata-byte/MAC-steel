@@ -82,7 +82,7 @@ export default function HeroSection({ locale }: HeroSectionProps) {
   }, []);
 
   return (
-    <div ref={wrapRef} className="relative bg-carbon" style={{ height: "200vh" }}>
+    <div ref={wrapRef} className="relative bg-carbon" style={{ height: "300vh" }}>
       <section className="sticky top-0 h-[100svh] bg-carbon text-bone overflow-hidden border-b border-carbon-border">
 
         {/* ── 3D Canvas — full bleed background ── */}
@@ -95,7 +95,15 @@ export default function HeroSection({ locale }: HeroSectionProps) {
           className="absolute inset-0 z-[1] pointer-events-none"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(18,42,39,0.85) 0%, rgba(18,42,39,0.65) 32%, rgba(18,42,39,0.15) 50%, rgba(18,42,39,0.0) 100%)",
+              "linear-gradient(to bottom, rgba(18,42,39,0.75) 0%, rgba(18,42,39,0.45) 32%, rgba(18,42,39,0.12) 50%, rgba(18,42,39,0.0) 100%)",
+          }}
+        />
+        {/* Soft left-to-right readability scrim behind headline */}
+        <div
+          className="absolute inset-0 z-[1] pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(to right, rgba(18,42,39,0.75) 0%, rgba(18,42,39,0.0) 60%)",
           }}
         />
 

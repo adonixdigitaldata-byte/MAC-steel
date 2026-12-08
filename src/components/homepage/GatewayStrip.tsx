@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Locale } from "@/config/locales";
 import { Container } from "@/components/ui/Container";
 import IconArrow from "@/components/ui/IconArrow";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 
 interface GatewayStripProps {
   locale: Locale;
@@ -57,42 +58,49 @@ export default function GatewayStrip({ locale }: GatewayStripProps) {
 
         {/* 4 Architectural Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {cards.map((card) => (
-            <Link
-              key={card.num}
-              href={card.href}
-              className="group relative border border-carbon-border bg-carbon-surface/60 p-5 sm:p-6 flex flex-col justify-between min-h-[190px] transition-all duration-300 hover:border-accent-copper hover:bg-carbon-surface hover:-translate-y-1 hover:shadow-xl hover:shadow-carbon/80 box-border"
-            >
-              {/* Card Header */}
-              <div className="flex items-center justify-between border-b border-carbon-border/40 pb-3">
-                <span className="font-tech text-xs font-bold text-accent-copper border border-accent-copper/40 px-2 py-0.5">
-                  {card.num}
-                </span>
-                <span className="font-tech text-[9px] text-accent-metal/50 tracking-widest uppercase">
-                  {card.tag}
-                </span>
-              </div>
+          {cards.map((card, idx) => (
+            <ScrollReveal key={card.num} delay={idx * 90}>
+              <Link
+                href={card.href}
+                className="group relative border border-carbon-border bg-carbon-surface/60 p-5 sm:p-6 flex flex-col justify-between min-h-[190px] transition-all duration-300 hover:border-accent-copper hover:bg-carbon-surface hover:-translate-y-1 hover:shadow-xl hover:shadow-carbon/80 box-border h-full"
+              >
+                {/* Animated CSS Corner Brackets on Hover */}
+                <span aria-hidden="true" className="pointer-events-none absolute top-0 start-0 w-3 h-3 border-t-2 border-s-2 border-accent-copper opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 origin-top-left" />
+                <span aria-hidden="true" className="pointer-events-none absolute top-0 end-0 w-3 h-3 border-t-2 border-e-2 border-accent-copper opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 origin-top-right" />
+                <span aria-hidden="true" className="pointer-events-none absolute bottom-0 start-0 w-3 h-3 border-b-2 border-s-2 border-accent-copper opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 origin-bottom-left" />
+                <span aria-hidden="true" className="pointer-events-none absolute bottom-0 end-0 w-3 h-3 border-b-2 border-e-2 border-accent-copper opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 origin-bottom-right" />
 
-              {/* Card Body */}
-              <div className="my-3 space-y-1.5">
-                <h3 className="font-display text-xl sm:text-2xl text-bone uppercase tracking-wide group-hover:text-accent-copper transition-colors">
-                  {card.title}
-                </h3>
-                <p className="font-body text-xs text-accent-metal leading-relaxed line-clamp-2">
-                  {card.desc}
-                </p>
-              </div>
+                {/* Card Header */}
+                <div className="flex items-center justify-between border-b border-carbon-border/40 pb-3">
+                  <span className="font-tech text-xs font-bold text-accent-copper border border-accent-copper/40 px-2 py-0.5">
+                    {card.num}
+                  </span>
+                  <span className="font-tech text-[9px] text-accent-metal/50 tracking-widest uppercase">
+                    {card.tag}
+                  </span>
+                </div>
 
-              {/* Card Action Link Indicator */}
-              <div className="pt-3 border-t border-carbon-border/40 flex items-center justify-between font-tech text-[10px] tracking-widest text-bone uppercase">
-                <span className="group-hover:text-accent-copper transition-colors">
-                  {isRtl ? "دخول المسار" : "ENTER PATH"}
-                </span>
-                <span className="transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
-                  <IconArrow locale={locale} size={13} />
-                </span>
-              </div>
-            </Link>
+                {/* Card Body */}
+                <div className="my-3 space-y-1.5">
+                  <h3 className="font-display text-xl sm:text-2xl text-bone uppercase tracking-wide group-hover:text-accent-copper transition-colors">
+                    {card.title}
+                  </h3>
+                  <p className="font-body text-xs text-accent-metal leading-relaxed line-clamp-2">
+                    {card.desc}
+                  </p>
+                </div>
+
+                {/* Card Action Link Indicator */}
+                <div className="pt-3 border-t border-carbon-border/40 flex items-center justify-between font-tech text-[10px] tracking-widest text-bone uppercase">
+                  <span className="group-hover:text-accent-copper transition-colors">
+                    {isRtl ? "دخول المسار" : "ENTER PATH"}
+                  </span>
+                  <span className="transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
+                    <IconArrow locale={locale} size={13} />
+                  </span>
+                </div>
+              </Link>
+            </ScrollReveal>
           ))}
         </div>
       </Container>

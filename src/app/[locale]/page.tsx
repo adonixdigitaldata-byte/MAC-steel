@@ -13,6 +13,7 @@ import CompanySection from "@/components/homepage/CompanySection";
 import ApplicationsSection from "@/components/homepage/ApplicationsSection";
 import ProductsSection from "@/components/homepage/ProductsSection";
 import FinalCtaSection from "@/components/homepage/FinalCtaSection";
+import LaserDivider from "@/components/motion/LaserDivider";
 
 export default async function HomePage({
   params,
@@ -48,14 +49,20 @@ export default async function HomePage({
       {/* 04. ENGINEERING GATEWAY STRIP — Decision Directory */}
       <GatewayStrip locale={locale as Locale} />
 
+      <LaserDivider world="carbon" />
+
       {/* 04. COMPANY / ARCHITECTURAL PURPOSE PREVIEW */}
       <CompanySection locale={locale as Locale} />
+
+      <LaserDivider world="bone" />
 
       {/* 05. APPLICATIONS / SECTOR USAGE PREVIEW */}
       <ApplicationsSection locale={locale as Locale} />
 
       {/* 06. FEATURED PRODUCTS / CATALOGUE UNIVERSE PREVIEW */}
       <ProductsSection locale={locale as Locale} />
+
+      <LaserDivider world="bone" />
 
       {/* 07. FINAL CTA / DIRECT INQUIRY */}
       <FinalCtaSection locale={locale as Locale} />

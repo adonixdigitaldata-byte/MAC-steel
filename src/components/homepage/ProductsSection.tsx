@@ -5,6 +5,7 @@ import { Container, Section } from "@/components/ui/Container";
 import SectionHeader from "@/components/layout/SectionHeader";
 import ProductCard from "@/components/products/ProductCard";
 import Button from "@/components/ui/Button";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 
 interface ProductsSectionProps {
   locale: Locale;
@@ -37,13 +38,14 @@ export default function ProductsSection({ locale }: ProductsSectionProps) {
         {/* 3-Column Architectural Featured Products Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-12">
           {featuredProducts.map((product, index) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              locale={locale}
-              world="bone"
-              index={index}
-            />
+            <ScrollReveal key={product.id} delay={index * 100}>
+              <ProductCard
+                product={product}
+                locale={locale}
+                world="bone"
+                index={index}
+              />
+            </ScrollReveal>
           ))}
         </div>
 
