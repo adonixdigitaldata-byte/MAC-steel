@@ -31,7 +31,7 @@ export default function SteelStructure({ reducedMotion = false, isMobile = false
   };
 
   const copperAccentMaterialProps = {
-    color: "#875E48",
+    color: "#CEC49E",
     metalness: 0.75,
     roughness: 0.32,
   };

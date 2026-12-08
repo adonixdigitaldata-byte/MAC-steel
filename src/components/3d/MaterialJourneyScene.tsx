@@ -21,11 +21,11 @@ const CAMERA_KEYFRAMES = [
   { az: 0.36, pol: 0.30, dist: 7.2, lookY: 0.78 },
 ];
 const LIGHT_KEYFRAMES = [
-  { fog: "#101112", key: "#d9dbdc", keyI: 1.35, rim: "#6b7785", rimI: 0.55, hemiI: 0.5 },
-  { fog: "#101112", key: "#f1ece2", keyI: 1.5, rim: "#c47c43", rimI: 0.68, hemiI: 0.48 },
-  { fog: "#131413", key: "#f1ece2", keyI: 1.4, rim: "#6b7785", rimI: 0.58, hemiI: 0.46 },
-  { fog: "#16120c", key: "#d69463", keyI: 1.5, rim: "#c47c43", rimI: 0.72, hemiI: 0.48 },
-  { fog: "#101112", key: "#f1ece2", keyI: 1.4, rim: "#c47c43", rimI: 0.58, hemiI: 0.5 },
+  { fog: "#122A27", key: "#d9dbdc", keyI: 1.35, rim: "#6b7785", rimI: 0.55, hemiI: 0.5 },
+  { fog: "#122A27", key: "#f1ece2", keyI: 1.5, rim: "#CEC49E", rimI: 0.68, hemiI: 0.48 },
+  { fog: "#1A3A36", key: "#f1ece2", keyI: 1.4, rim: "#6b7785", rimI: 0.58, hemiI: 0.46 },
+  { fog: "#1A3A36", key: "#CEC49E", keyI: 1.5, rim: "#C8A94A", rimI: 0.72, hemiI: 0.48 },
+  { fog: "#122A27", key: "#f1ece2", keyI: 1.4, rim: "#CEC49E", rimI: 0.58, hemiI: 0.5 },
 ];
 
 const PIVOT_X = 0;
@@ -391,7 +391,7 @@ export default function MaterialJourneyScene({ progressRef, reducedMotion, isMob
       // Warm accent light near the assembly — ties the HUD/rim palette
       // together and gives the metal a second highlight to catch.
       accentRef.current.intensity = lerp(0.55, 0.85, coatT) * (reducedMotion ? 1 : 1);
-      accentRef.current.color.copy(rimRef.current?.color ?? new THREE.Color("#c47c43"));
+      accentRef.current.color.copy(rimRef.current?.color ?? new THREE.Color("#CEC49E"));
     }
 
     // --- HUD rings: slow rotation + brightness tied to key light, so the
@@ -409,8 +409,8 @@ export default function MaterialJourneyScene({ progressRef, reducedMotion, isMob
 
   return (
     <>
-      <fog ref={fogRef} attach="fog" args={["#0d0e0f", 9, 24]} />
-      <hemisphereLight ref={hemiRef} args={["#ece7db", "#0d0e0f", 0.5]} />
+      <fog ref={fogRef} attach="fog" args={["#122A27", 9, 24]} />
+      <hemisphereLight ref={hemiRef} args={["#EEE9DA", "#122A27", 0.5]} />
       <directionalLight
         ref={keyRef}
         position={[5.5 + PIVOT_X, 8.5, 4.5]}
@@ -421,8 +421,8 @@ export default function MaterialJourneyScene({ progressRef, reducedMotion, isMob
         shadow-bias={-0.0001}
       />
       <directionalLight ref={rimRef} position={[-5 + PIVOT_X, 3.5, -4]} intensity={0.55} color="#57616b" />
-      <pointLight ref={accentRef} position={[PIVOT_X + 1, 1.2, 1.5]} intensity={0.6} color="#c47c43" distance={5} decay={2} />
-      <pointLight ref={sparkLightRef} color="#ffaa44" intensity={0} distance={3} />
+      <pointLight ref={accentRef} position={[PIVOT_X + 1, 1.2, 1.5]} intensity={0.6} color="#CEC49E" distance={5} decay={2} />
+      <pointLight ref={sparkLightRef} color="#C8A94A" intensity={0} distance={3} />
 
       {/* Procedural environment reflections (fully offline & self-contained) */}
       <Environment background={false}>
@@ -437,16 +437,16 @@ export default function MaterialJourneyScene({ progressRef, reducedMotion, isMob
           </mesh>
           <mesh position={[10, 5, 0]} scale={[10, 15, 1]}>
             <planeGeometry />
-            <meshBasicMaterial color="#c47c43" />
+            <meshBasicMaterial color="#CEC49E" />
           </mesh>
         </group>
       </Environment>
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[PIVOT_X, 0, 0]} receiveShadow>
         <circleGeometry args={[14, 48]} />
-        <meshStandardMaterial color="#121314" roughness={1} transparent opacity={0.5} />
+        <meshStandardMaterial color="#122A27" roughness={1} transparent opacity={0.5} />
       </mesh>
-      <gridHelper args={[14, 28, "#2a2c2e", "#18191a"]} position={[PIVOT_X, 0.001, 0]} />
+      <gridHelper args={[14, 28, "#2E5750", "#21443F"]} position={[PIVOT_X, 0.001, 0]} />
 
       <ContactShadows
         position={[PIVOT_X, 0.002, 0]}
@@ -463,11 +463,11 @@ export default function MaterialJourneyScene({ progressRef, reducedMotion, isMob
       <group ref={hudRef} position={[PIVOT_X, 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <mesh>
           <ringGeometry args={[2.8, 2.82, 64]} />
-          <meshBasicMaterial color="#875E48" transparent opacity={0.25} />
+          <meshBasicMaterial color="#CEC49E" transparent opacity={0.25} />
         </mesh>
         <mesh>
           <ringGeometry args={[4.5, 4.52, 64]} />
-          <meshBasicMaterial color="#96938B" transparent opacity={0.15} />
+          <meshBasicMaterial color="#9DB0A9" transparent opacity={0.15} />
         </mesh>
       </group>
 

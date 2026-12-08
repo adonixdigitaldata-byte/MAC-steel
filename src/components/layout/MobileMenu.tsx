@@ -59,7 +59,7 @@ export default function MobileMenu({
       role="dialog"
       aria-modal="true"
       aria-label={isRtl ? "قائمة التنقل الرئيسية" : "Main Navigation Menu"}
-      className="fixed inset-0 z-50 bg-[#0e0f11]/95 backdrop-blur-xl text-bone flex flex-col justify-between p-6 sm:p-10 md:hidden overflow-y-auto border-s border-carbon-border animate-fadeIn"
+      className="fixed inset-0 z-50 bg-[#122A27]/95 backdrop-blur-xl text-bone flex flex-col justify-between p-6 sm:p-10 md:hidden overflow-y-auto border-s border-carbon-border animate-fadeIn"
     >
       {/* Header technical strip */}
       <div className="flex items-center justify-between border-b border-carbon-border/60 pb-5">
@@ -105,7 +105,7 @@ export default function MobileMenu({
         <Link
           href={`/${locale}/cart`}
           onClick={onClose}
-          className="w-full py-3 text-center bg-gradient-to-r from-[#212429] via-[#2a2e35] to-[#212429] border border-carbon-border hover:border-accent-copper text-bone transition-all tracking-widest uppercase font-bold text-xs"
+          className="w-full py-3 text-center bg-gradient-to-r from-[#21443F] via-[#2E5750] to-[#21443F] border border-carbon-border hover:border-accent-copper text-bone transition-all tracking-widest uppercase font-bold text-xs"
         >
           {isRtl ? "استعراض طلب الأسعار (RFQ)" : "VIEW SPECIFIER RFQ"}
         </Link>

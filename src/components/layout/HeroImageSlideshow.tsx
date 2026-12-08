@@ -75,8 +75,8 @@ export default function HeroImageSlideshow({
             className={cn(
               "absolute inset-0 z-[1]",
               overlayMode === "light"
-                ? "bg-gradient-to-t from-[#0e0f12]/80 via-transparent to-black/30"
-                : "bg-gradient-to-t from-[#0e0f12]/90 via-transparent to-black/40"
+                ? "bg-gradient-to-t from-[#122A27]/80 via-transparent to-black/30"
+                : "bg-gradient-to-t from-[#122A27]/90 via-transparent to-black/40"
             )}
           />
           <div

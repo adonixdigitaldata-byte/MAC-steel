@@ -118,7 +118,7 @@ export default function CartPage() {
     <main className="min-h-screen bg-world-bone text-carbon w-full max-w-full overflow-hidden">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-24 end-6 z-50 bg-[#141518] text-bone border border-accent-copper/80 px-4 py-3 font-tech text-xs shadow-2xl flex items-center gap-2.5 animate-fadeIn">
+        <div className="fixed top-24 end-6 z-50 bg-[#1A3A36] text-bone border border-accent-copper/80 px-4 py-3 font-tech text-xs shadow-2xl flex items-center gap-2.5 animate-fadeIn">
           <span className="w-2 h-2 rounded-full bg-accent-copper animate-ping" />
           <span className="font-bold">{toastMessage}</span>
         </div>

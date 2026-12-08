@@ -94,7 +94,7 @@ export default async function DesignSystemPage({
             description={
               isRtl
                 ? "الألوان الرئيسية والمكملة المستخدمة في الواجهة دون التدرجات العشوائية."
-                : "Exact locked palette. Carbon (#11110F) and Bone (#E7E2D8) dominate, accented by Raw Metal, Oxidized Copper, and Mineral."
+                : "Exact locked palette. Carbon (#1A3A36) and Bone (#EEE9DA) dominate, accented by Raw Metal, Beige/Gold-Brown, and Mineral."
             }
             locale={locale as Locale}
             world="bone"
@@ -102,32 +102,32 @@ export default async function DesignSystemPage({
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6">
             <div className="p-4 sm:p-6 bg-carbon text-bone border border-carbon-border space-y-2 sm:space-y-4 font-tech text-xs">
-              <span className="block font-bold">CARBON</span>
-              <span className="block text-accent-metal text-[11px]">#11110F</span>
+              <span className="block font-bold">CARBON (DEEP GREEN)</span>
+              <span className="block text-accent-metal text-[11px]">#1A3A36</span>
               <span className="block text-[9px] opacity-75">World 01 / Hero</span>
             </div>
 
             <div className="p-4 sm:p-6 bg-world-bone text-carbon border border-bone-border space-y-2 sm:space-y-4 font-tech text-xs">
-              <span className="block font-bold">BONE</span>
-              <span className="block text-accent-mineral text-[11px]">#E7E2D8</span>
+              <span className="block font-bold">BONE (BEIGE)</span>
+              <span className="block text-accent-mineral text-[11px]">#EEE9DA</span>
               <span className="block text-[9px] opacity-75">World 02 / Catalogue</span>
             </div>
 
-            <div className="p-4 sm:p-6 bg-[#96938B] text-carbon space-y-2 sm:space-y-4 font-tech text-xs">
+            <div className="p-4 sm:p-6 bg-[#9DB0A9] text-carbon space-y-2 sm:space-y-4 font-tech text-xs">
               <span className="block font-bold">RAW METAL</span>
-              <span className="block opacity-80 text-[11px]">#96938B</span>
+              <span className="block opacity-80 text-[11px]">#9DB0A9</span>
               <span className="block text-[9px] opacity-75">Restrained Accent</span>
             </div>
 
-            <div className="p-4 sm:p-6 bg-[#875E48] text-bone space-y-2 sm:space-y-4 font-tech text-xs">
-              <span className="block font-bold">COPPER</span>
-              <span className="block opacity-90 text-[11px]">#875E48</span>
-              <span className="block text-[9px] opacity-75">Highlight</span>
+            <div className="p-4 sm:p-6 bg-[#6B6038] text-bone space-y-2 sm:space-y-4 font-tech text-xs">
+              <span className="block font-bold">BEIGE / GOLD-BROWN</span>
+              <span className="block opacity-90 text-[11px]">#CEC49E / #6B6038</span>
+              <span className="block text-[9px] opacity-75">World-Aware Accent</span>
             </div>
 
-            <div className="p-4 sm:p-6 bg-[#596057] text-bone space-y-2 sm:space-y-4 font-tech text-xs col-span-2 sm:col-span-1">
+            <div className="p-4 sm:p-6 bg-[#4F6661] text-bone space-y-2 sm:space-y-4 font-tech text-xs col-span-2 sm:col-span-1">
               <span className="block font-bold">MINERAL</span>
-              <span className="block opacity-90 text-[11px]">#596057</span>
+              <span className="block opacity-90 text-[11px]">#4F6661</span>
               <span className="block text-[9px] opacity-75">Metadata Accent</span>
             </div>
           </div>

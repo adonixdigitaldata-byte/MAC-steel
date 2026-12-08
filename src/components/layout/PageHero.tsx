@@ -88,7 +88,7 @@ export default function PageHero({
   return (
     <section
       className={cn(
-        "relative w-full overflow-hidden bg-[#0e0f12] text-bone border-b border-carbon-border/80 select-none",
+        "relative w-full overflow-hidden bg-[#122A27] text-bone border-b border-carbon-border/80 select-none",
         compact
           ? "pt-24 pb-6 sm:pt-28 sm:pb-8 lg:pt-32 lg:pb-10"
           : "pt-28 pb-14 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24",

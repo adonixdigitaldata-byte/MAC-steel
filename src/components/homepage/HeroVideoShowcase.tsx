@@ -59,7 +59,7 @@ export default function HeroVideoShowcase({ locale }: HeroVideoShowcaseProps) {
   return (
     <section
       ref={containerRef}
-      className="hidden md:block relative w-full bg-[#0a0b0d] border-b border-carbon-border overflow-hidden select-none py-0"
+      className="hidden md:block relative w-full bg-[#122A27] border-b border-carbon-border overflow-hidden select-none py-0"
     >
       {/* Top Technical Metadata Header Strip (Floating Overlay) */}
       <div className="absolute top-6 inset-x-0 z-30 pointer-events-none">

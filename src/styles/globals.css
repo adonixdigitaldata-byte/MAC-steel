@@ -3,16 +3,17 @@
 @tailwind utilities;
 
 :root {
-  --color-carbon: #11110F;
-  --color-bone: #E7E2D8;
-  --color-metal: #96938B;
-  --color-copper: #875E48;
-  --color-mineral: #596057;
+  --color-carbon: #1A3A36;
+  --color-bone: #EEE9DA;
+  --color-metal: #9DB0A9;
+  --color-copper: #CEC49E;
+  --color-mineral: #4F6661;
+  --accent-copper-rgb: 206 196 158;
 }
 
 @layer base {
   * {
-    border-color: rgba(150, 147, 139, 0.2);
+    border-color: rgba(206, 196, 158, 0.2);
   }
 
   html {
@@ -59,21 +60,37 @@
 
 /* Custom editorial utility classes */
 .bg-world-carbon {
-  background-color: #11110F;
-  color: #E7E2D8;
+  background-color: #1A3A36;
+  color: #EEE9DA;
+  --color-copper: #CEC49E;
+  --accent-copper-rgb: 206 196 158;
+}
+
+.bg-carbon,
+.bg-carbon-surface {
+  --color-copper: #CEC49E;
+  --accent-copper-rgb: 206 196 158;
 }
 
 .bg-world-bone {
-  background-color: #E7E2D8;
-  color: #11110F;
+  background-color: #EEE9DA;
+  color: #1A3A36;
+  --color-copper: #6B6038;
+  --accent-copper-rgb: 107 96 56;
+}
+
+.bg-bone,
+.bg-bone-surface {
+  --color-copper: #6B6038;
+  --accent-copper-rgb: 107 96 56;
 }
 
 .border-thin-carbon {
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(206, 196, 158, 0.18);
 }
 
 .border-thin-bone {
-  border: 1px solid rgba(17, 17, 15, 0.15);
+  border: 1px solid rgba(26, 58, 54, 0.15);
 }
 
 .font-tech {

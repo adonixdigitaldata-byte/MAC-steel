@@ -287,8 +287,8 @@ export default function ManufacturingScene({ progressRef, reducedMotion, isMobil
 
   return (
     <>
-      <fog attach="fog" args={["#0e0f11", 10, 30]} />
-      <hemisphereLight ref={hemiRef} args={["#4a505b", "#14161a", 0.55]} />
+      <fog attach="fog" args={["#122A27", 10, 30]} />
+      <hemisphereLight ref={hemiRef} args={["#4a505b", "#122A27", 0.55]} />
       <directionalLight
         ref={keyRef}
         position={[PIVOT_X + 4, 9, 5]}
@@ -302,7 +302,7 @@ export default function ManufacturingScene({ progressRef, reducedMotion, isMobil
       {/* Front soft fill */}
       <directionalLight position={[PIVOT_X + 2, 4, 6]} intensity={0.9} color="#e8ecf0" />
       {/* Soft warm copper accent */}
-      <pointLight position={[PIVOT_X + 1.5, 1.8, 2.5]} intensity={0.7} color="#c47c43" distance={9} decay={2} />
+      <pointLight position={[PIVOT_X + 1.5, 1.8, 2.5]} intensity={0.7} color="#CEC49E" distance={9} decay={2} />
       {/* Procedural environment lighting (fully offline & self-contained) */}
       <Environment background={false}>
         <mesh position={[0, 12, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[30, 20, 1]}>
@@ -319,15 +319,15 @@ export default function ManufacturingScene({ progressRef, reducedMotion, isMobil
         </mesh>
         <mesh position={[12, 4, 4]} rotation={[0, -Math.PI / 3, 0]} scale={[14, 18, 1]}>
           <planeGeometry />
-          <meshBasicMaterial color="#d48a52" />
+          <meshBasicMaterial color="#C8A94A" />
         </mesh>
       </Environment>
-      <pointLight ref={sparkLightRef} color="#ffaa44" intensity={0} distance={3} />
+      <pointLight ref={sparkLightRef} color="#C8A94A" intensity={0} distance={3} />
 
       {/* Seamless infinite studio floor */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
         <planeGeometry args={[100, 100]} />
-        <meshStandardMaterial color="#0e0f11" roughness={0.9} metalness={0.05} />
+        <meshStandardMaterial color="#122A27" roughness={0.9} metalness={0.05} />
       </mesh>
 
       <ContactShadows

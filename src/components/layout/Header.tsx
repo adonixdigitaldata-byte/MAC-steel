@@ -52,7 +52,7 @@ export default function Header({ locale }: HeaderProps) {
         className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-2 sm:pt-4 pointer-events-none"
       >
         <div
-          className="pointer-events-auto flex items-center justify-between box-border w-[94%] max-w-[1320px] h-14 sm:h-16 md:h-20 rounded-full sm:rounded-sm bg-gradient-to-b from-[#F3EFE5]/95 to-[#ECE6D8]/95 backdrop-blur-md border-2 border-black shadow-[0_8px_30px_rgba(0,0,0,0.25)] px-2.5 sm:px-6 lg:px-8"
+          className="pointer-events-auto flex items-center justify-between box-border w-[94%] max-w-[1320px] h-14 sm:h-16 md:h-20 rounded-full sm:rounded-sm bg-gradient-to-b from-[#F3EFE2]/95 to-[#EAE4CF]/95 backdrop-blur-md border-2 border-[#1A3A36] shadow-[0_8px_30px_rgba(0,0,0,0.25)] px-2.5 sm:px-6 lg:px-8"
         >
           {/* Left Brand Lockup */}
           <Link
@@ -85,7 +85,7 @@ export default function Header({ locale }: HeaderProps) {
                 >
                   <span
                     className={`transition-colors duration-200 ${
-                      isPageActive ? "text-[#3A3A34] font-bold" : "text-[#6B6B63] hover:text-[#3A3A34]"
+                      isPageActive ? "text-[#1A3A36] font-bold" : "text-[#4F6661] hover:text-[#1A3A36]"
                     }`}
                   >
                     {item.label}
@@ -105,7 +105,7 @@ export default function Header({ locale }: HeaderProps) {
           {/* Right Action Terminal: Arabic/EN Switch + RFQ Button + Menu Trigger */}
           <div className="flex items-center space-x-1 xs:space-x-1.5 sm:space-x-4 rtl:space-x-reverse shrink-0">
             {/* Active Page Status Badge (Desktop Only) */}
-            <div className="hidden xl:flex items-center space-x-2 rtl:space-x-reverse font-tech text-[9px] tracking-widest text-[#6B6B63] uppercase border border-[#D4CBB8] px-2.5 py-1 bg-[#ECE6D8]/60">
+            <div className="hidden xl:flex items-center space-x-2 rtl:space-x-reverse font-tech text-[9px] tracking-widest text-[#4F6661] uppercase border border-[#CEC49E] px-2.5 py-1 bg-[#EAE4CF]/60">
               <span className="w-1.5 h-1.5 rounded-full bg-[#C8A94A]" />
               <span>{activePageLabel}</span>
             </div>
@@ -113,7 +113,7 @@ export default function Header({ locale }: HeaderProps) {
             {/* Language Switch */}
             <Link
               href={targetPath}
-              className="font-tech text-xs tracking-wider uppercase text-[#3A3A34] hover:text-black border border-transparent hover:border-[#D4CBB8] px-1.5 sm:px-2 py-2 min-h-[44px] min-w-[44px] flex items-center justify-center transition-all touch-feedback select-none font-bold"
+              className="font-tech text-xs tracking-wider uppercase text-[#1A3A36] hover:text-[#1A3A36] border border-transparent hover:border-[#CEC49E] px-1.5 sm:px-2 py-2 min-h-[44px] min-w-[44px] flex items-center justify-center transition-all touch-feedback select-none font-bold"
               aria-label="Change Language"
             >
               {targetLocale === "ar" ? "العربية" : "EN"}
@@ -122,10 +122,10 @@ export default function Header({ locale }: HeaderProps) {
             {/* Dark Live RFQ Cart Button: RFQ [00] */}
             <button
               onClick={openMiniCart}
-              className={`group relative inline-flex items-center space-x-1 xs:space-x-1.5 rtl:space-x-reverse font-tech text-xs tracking-wider uppercase px-2 xs:px-2.5 sm:px-3.5 py-2 min-h-[44px] bg-[#111418] hover:bg-[#1C2026] text-[#F3EFE5] border transition-all duration-300 active:translate-y-0.5 select-none touch-feedback rounded-sm ${
+              className={`group relative inline-flex items-center space-x-1 xs:space-x-1.5 rtl:space-x-reverse font-tech text-xs tracking-wider uppercase px-2 xs:px-2.5 sm:px-3.5 py-2 min-h-[44px] bg-[#1A3A36] hover:bg-[#24504A] text-[#F3EFE2] border transition-all duration-300 active:translate-y-0.5 select-none touch-feedback rounded-sm ${
                 pulseTrigger
-                  ? "border-[#C8A94A] bg-[#1a170f] text-[#C8A94A] shadow-[0_0_24px_rgba(200,169,74,0.85)] ring-2 ring-[#C8A94A] scale-105"
-                  : "border-[#111418] hover:border-[#C8A94A] shadow-[0_4px_14px_rgba(17,20,24,0.35)] hover:shadow-[0_0_16px_rgba(200,169,74,0.35)]"
+                  ? "border-[#C8A94A] bg-[#122A27] text-[#C8A94A] shadow-[0_0_24px_rgba(200,169,74,0.85)] ring-2 ring-[#C8A94A] scale-105"
+                  : "border-[#1A3A36] hover:border-[#C8A94A] shadow-[0_4px_14px_rgba(26,58,54,0.35)] hover:shadow-[0_0_16px_rgba(200,169,74,0.35)]"
               }`}
               aria-label="Open RFQ Cart"
             >
@@ -133,12 +133,12 @@ export default function Header({ locale }: HeaderProps) {
               <span className="font-bold">{isRtl ? "طلب" : "RFQ"}</span>
               <span
                 className={`font-bold font-mono text-[11px] sm:text-xs transition-colors ${
-                  pulseTrigger ? "text-[#F3EFE5]" : "text-[#C8A94A] group-hover:text-[#F3EFE5]"
+                  pulseTrigger ? "text-[#F3EFE2]" : "text-[#C8A94A] group-hover:text-[#F3EFE2]"
                 }`}
               >
                 [{String(totalQuantity).padStart(2, "0")}]
               </span>
-              <span className="hidden sm:inline-block transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 text-[#F3EFE5]">
+              <span className="hidden sm:inline-block transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 text-[#F3EFE2]">
                 <IconArrow locale={locale} size={12} />
               </span>
             </button>
@@ -146,13 +146,13 @@ export default function Header({ locale }: HeaderProps) {
             {/* Mobile Menu Trigger with 44px touch target */}
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden font-tech text-xs tracking-widest text-[#3A3A34] border border-[#D4CBB8] px-2.5 py-2 min-h-[44px] min-w-[44px] flex items-center justify-center uppercase hover:border-[#C8A94A] bg-[#ECE6D8]/80 transition-colors shadow-sm select-none touch-feedback font-bold rounded-sm"
+              className="lg:hidden font-tech text-xs tracking-widest text-[#1A3A36] border border-[#CEC49E] px-2.5 py-2 min-h-[44px] min-w-[44px] flex items-center justify-center uppercase hover:border-[#C8A94A] bg-[#EAE4CF]/80 transition-colors shadow-sm select-none touch-feedback font-bold rounded-sm"
               aria-label="Toggle Navigation Menu"
             >
               <div className="flex flex-col gap-1 items-center justify-center">
-                <span className="w-4 h-0.5 bg-[#3A3A34]" />
-                <span className="w-4 h-0.5 bg-[#3A3A34]" />
-                <span className="w-4 h-0.5 bg-[#3A3A34]" />
+                <span className="w-4 h-0.5 bg-[#1A3A36]" />
+                <span className="w-4 h-0.5 bg-[#1A3A36]" />
+                <span className="w-4 h-0.5 bg-[#1A3A36]" />
               </div>
             </button>
           </div>

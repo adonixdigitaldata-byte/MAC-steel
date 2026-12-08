@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -55,7 +55,7 @@ export default function MobileBottomNav({ locale }: MobileBottomNavProps) {
   return (
     <nav
       aria-label={isRtl ? "شريط التنقل السفلي" : "Mobile Bottom Navigation"}
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0e1013]/95 backdrop-blur-xl border-t border-carbon-border/80 shadow-[0_-8px_32px_rgba(0,0,0,0.6)]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#122A27]/95 backdrop-blur-xl border-t border-carbon-border/80 shadow-[0_-8px_32px_rgba(0,0,0,0.6)]"
       style={{
         paddingBottom: "max(env(safe-area-inset-bottom, 0px), 6px)",
       }}
@@ -71,7 +71,7 @@ export default function MobileBottomNav({ locale }: MobileBottomNavProps) {
               href={item.href}
               id={`mobile-nav-${item.id}`}
               className={`group relative flex flex-col items-center justify-center flex-1 py-1.5 min-h-[48px] transition-all duration-200 select-none touch-feedback ${
-                active ? "text-[#C8A94A]" : "text-[#8E9099] hover:text-[#D4CBB8]"
+                active ? "text-[#C8A94A]" : "text-[#9DB0A9] hover:text-[#CEC49E]"
               }`}
             >
               {/* Active Indicator Top Glow Bar */}
@@ -91,7 +91,7 @@ export default function MobileBottomNav({ locale }: MobileBottomNavProps) {
               {/* Label */}
               <span
                 className={`font-tech text-[10px] tracking-wider uppercase leading-none mt-1 transition-colors ${
-                  active ? "font-bold text-[#F3EFE5]" : "font-medium"
+                  active ? "font-bold text-[#EEE9DA]" : "font-medium"
                 }`}
               >
                 {item.label}

@@ -97,7 +97,7 @@ function MfgCanvas({
       shadows={!isMobile}
       className="w-full h-full"
     >
-      <color attach="background" args={["#0e0f11"]} />
+      <color attach="background" args={["#122A27"]} />
       <React.Suspense fallback={null}>
         <ManufacturingScene
           progressRef={progressRef}
@@ -200,7 +200,7 @@ export default function ManufacturingSection({ locale }: ManufacturingSectionPro
 
   return (
     <div ref={wrapRef} className="relative bg-carbon" style={{ height: `${ACT_COUNT * 120}vh` }}>
-      <section className="sticky top-0 h-[100svh] bg-[#0e0f11] text-bone overflow-hidden border-b border-carbon-border">
+      <section className="sticky top-0 h-[100svh] bg-[#122A27] text-bone overflow-hidden border-b border-carbon-border">
 
         {/* ── Full bleed 3D canvas background — Desktop ONLY (Zero 3D on mobile) ── */}
         <div className="hidden md:block absolute inset-0 z-0">
@@ -218,20 +218,20 @@ export default function ManufacturingSection({ locale }: ManufacturingSectionPro
           className="absolute inset-0 z-[1] pointer-events-none"
           style={{
             background:
-              "linear-gradient(to right, rgba(14,15,17,0.72) 0%, rgba(14,15,17,0.40) 38%, rgba(14,15,17,0.08) 64%, rgba(14,15,17,0.0) 100%)",
+              "linear-gradient(to right, rgba(18,42,39,0.72) 0%, rgba(18,42,39,0.40) 38%, rgba(18,42,39,0.08) 64%, rgba(18,42,39,0.0) 100%)",
           }}
         />
         {/* Top and bottom subtle vignettes */}
         <div
           className="absolute top-0 left-0 right-0 h-20 z-[1] pointer-events-none"
           style={{
-            background: "linear-gradient(to bottom, rgba(14,15,17,0.8) 0%, transparent 100%)",
+            background: "linear-gradient(to bottom, rgba(18,42,39,0.8) 0%, transparent 100%)",
           }}
         />
         <div
           className="absolute bottom-0 left-0 right-0 h-20 z-[1] pointer-events-none"
           style={{
-            background: "linear-gradient(to top, rgba(14,15,17,0.85) 0%, transparent 100%)",
+            background: "linear-gradient(to top, rgba(18,42,39,0.85) 0%, transparent 100%)",
           }}
         />
 

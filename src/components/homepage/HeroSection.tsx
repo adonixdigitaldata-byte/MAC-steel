@@ -95,7 +95,7 @@ export default function HeroSection({ locale }: HeroSectionProps) {
           className="absolute inset-0 z-[1] pointer-events-none"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(14,15,17,0.85) 0%, rgba(14,15,17,0.65) 32%, rgba(14,15,17,0.15) 50%, rgba(14,15,17,0.0) 100%)",
+              "linear-gradient(to bottom, rgba(18,42,39,0.85) 0%, rgba(18,42,39,0.65) 32%, rgba(18,42,39,0.15) 50%, rgba(18,42,39,0.0) 100%)",
           }}
         />
 
@@ -103,7 +103,7 @@ export default function HeroSection({ locale }: HeroSectionProps) {
         <div
           className="absolute bottom-0 left-0 right-0 h-24 z-[1] pointer-events-none"
           style={{
-            background: "linear-gradient(to top, rgba(14,15,17,0.92) 0%, transparent 100%)",
+            background: "linear-gradient(to top, rgba(18,42,39,0.92) 0%, transparent 100%)",
           }}
         />
 

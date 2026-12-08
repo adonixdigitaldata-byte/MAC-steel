@@ -54,13 +54,13 @@ export default function ParallaxBackground({
   const getOverlayGradient = () => {
     switch (overlayStyle) {
       case "warm":
-        return "bg-gradient-to-b from-[#141210]/95 via-[#181512]/85 to-[#0e0f12]";
+        return "bg-gradient-to-b from-[#1A3A36]/95 via-[#21443F]/85 to-[#122A27]";
       case "dramatic":
-        return "bg-gradient-to-b from-[#0c0d10]/95 via-[#121418]/80 to-[#0e0f12]";
+        return "bg-gradient-to-b from-[#122A27]/95 via-[#1A3A36]/80 to-[#122A27]";
       case "technical":
-        return "bg-gradient-to-b from-[#111317]/95 via-[#161920]/85 to-[#0e0f12]";
+        return "bg-gradient-to-b from-[#1A3A36]/95 via-[#21443F]/85 to-[#122A27]";
       default:
-        return "bg-gradient-to-b from-[#121316]/95 via-[#181a1f]/85 to-[#0e0f12]";
+        return "bg-gradient-to-b from-[#1A3A36]/95 via-[#21443F]/85 to-[#122A27]";
     }
   };
 
@@ -95,9 +95,9 @@ export default function ParallaxBackground({
         className={cn(
           "absolute -top-32 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-20 pointer-events-none transition-opacity duration-1000",
           overlayStyle === "warm"
-            ? "bg-amber-600/30"
+            ? "bg-[#CEC49E]/30"
             : overlayStyle === "dramatic"
-            ? "bg-blue-600/20"
+            ? "bg-[#24504A]/20"
             : "bg-accent-copper/25"
         )}
       />

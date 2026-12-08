@@ -42,4 +42,16 @@ export const CATEGORIES: Category[] = [
     nameAr: "مطاط مانع التسرب والحشوات",
     slug: "rubber-gaskets-seals",
   },
+  {
+    id: "cat-precast",
+    name: "Pre-Cast Concrete Products",
+    nameAr: "منتجات الخرسانة مسبقة الصب",
+    slug: "precast-concrete-products",
+  },
+  {
+    id: "cat-duct-bank",
+    name: "Duct Bank Accessories",
+    nameAr: "ملحقات مجاري الكابلات",
+    slug: "duct-bank-accessories",
+  },
 ];

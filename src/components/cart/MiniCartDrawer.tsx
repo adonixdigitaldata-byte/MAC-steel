@@ -62,7 +62,7 @@ export default function MiniCartDrawer({ locale }: MiniCartDrawerProps) {
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className="relative w-full sm:w-[480px] max-h-[85vh] sm:max-h-full h-auto sm:h-full bg-[#111316] text-bone border-t sm:border-t-0 sm:border-s border-carbon-border shadow-2xl z-10 flex flex-col justify-between font-tech select-none rounded-t-2xl sm:rounded-none animate-slideInRight"
+        className="relative w-full sm:w-[480px] max-h-[85vh] sm:max-h-full h-auto sm:h-full bg-[#1A3A36] text-bone border-t sm:border-t-0 sm:border-s border-carbon-border shadow-2xl z-10 flex flex-col justify-between font-tech select-none rounded-t-2xl sm:rounded-none animate-slideInRight"
       >
         {/* Mobile iOS Drag Handle */}
         <div className="sm:hidden pt-3 pb-1 flex justify-center items-center cursor-grab active:cursor-grabbing">

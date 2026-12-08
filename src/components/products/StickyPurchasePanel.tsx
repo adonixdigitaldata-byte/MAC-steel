@@ -126,7 +126,7 @@ export default function StickyPurchasePanel({ product, locale }: StickyPurchaseP
       </div>
 
       {/* 2. MOBILE STICKY BOTTOM PURCHASE BAR */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#141518]/95 backdrop-blur-md border-t border-carbon-border/80 px-4 pt-3 pb-safe text-bone font-tech text-xs shadow-2xl flex items-center justify-between gap-3 select-none">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#122A27]/95 backdrop-blur-md border-t border-carbon-border/80 px-4 pt-3 pb-safe text-bone font-tech text-xs shadow-2xl flex items-center justify-between gap-3 select-none">
         <div className="min-w-0 flex-1">
           <span className="font-bold text-accent-copper text-[10px] block truncate">
             {product.partNumber}

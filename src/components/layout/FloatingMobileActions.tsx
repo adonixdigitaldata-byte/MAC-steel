@@ -56,7 +56,7 @@ export default function FloatingMobileActions({ locale }: FloatingMobileActionsP
       }`}
     >
       {/* Premium Unified Floating Contact Pill */}
-      <div className="flex items-center gap-1.5 bg-[#111316]/95 text-bone backdrop-blur-xl px-3 py-2 border-2 border-[#C8A94A]/60 shadow-[0_8px_32px_rgba(0,0,0,0.45)] rounded-full">
+      <div className="flex items-center gap-1.5 bg-[#1A3A36]/95 text-bone backdrop-blur-xl px-3 py-2 border-2 border-[#C8A94A]/60 shadow-[0_8px_32px_rgba(0,0,0,0.45)] rounded-full">
         {/* WhatsApp Action */}
         <button
           onClick={() => openWhatsApp(whatsappUrl)}

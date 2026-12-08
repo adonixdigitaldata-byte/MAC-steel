@@ -83,7 +83,7 @@ export default function HeroCanvas({ progressRef }: HeroCanvasProps) {
         shadows={!isMobile}
         className="w-full h-full"
       >
-        <color attach="background" args={["#0e0f11"]} />
+        <color attach="background" args={["#122A27"]} />
         <React.Suspense fallback={null}>
           <HeroScene
             progressRef={progressRef}

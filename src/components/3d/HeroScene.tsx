@@ -384,11 +384,11 @@ export default function HeroScene({ progressRef, reducedMotion, isMobile }: Prop
 
   return (
     <>
-      {/* Atmosphere — seamless with #0e0f11 studio base */}
-      <fog attach="fog" args={["#0e0f11", 12, 32]} />
+      {/* Atmosphere — seamless with #122A27 studio base */}
+      <fog attach="fog" args={["#122A27", 12, 32]} />
 
       {/* 3-point studio lighting with dynamic sweep and rich ambient illumination */}
-      <hemisphereLight ref={hemiLightRef} args={["#4a505b", "#14161a", 0.45]} />
+      <hemisphereLight ref={hemiLightRef} args={["#4a505b", "#122A27", 0.45]} />
 
       {/* Key Light — warm directional primary source */}
       <directionalLight
@@ -422,12 +422,12 @@ export default function HeroScene({ progressRef, reducedMotion, isMobile }: Prop
         color="#e8ecf0"
       />
       
-      {/* Accent Light — Restrained MAC Copper (#c47c43) studio bounce */}
+      {/* Accent Light — Restrained MAC Beige/Gold (#CEC49E) studio bounce */}
       <pointLight
         ref={accentLightRef}
         position={[pivotX + 2.0, 2.2, 2.5]}
         intensity={0.8}
-        color="#c47c43"
+        color="#CEC49E"
         distance={9.0}
         decay={2}
       />
@@ -453,7 +453,7 @@ export default function HeroScene({ progressRef, reducedMotion, isMobile }: Prop
           {/* Right Warm Copper Bounce Strip */}
           <mesh position={[12, 4, 4]} rotation={[0, -Math.PI / 3, 0]} scale={[14, 18, 1]}>
             <planeGeometry />
-            <meshBasicMaterial color="#d48a52" />
+            <meshBasicMaterial color="#C8A94A" />
           </mesh>
           {/* Back Edge Horizon Reflector */}
           <mesh position={[0, -2, -14]} scale={[30, 10, 1]}>
@@ -466,7 +466,7 @@ export default function HeroScene({ progressRef, reducedMotion, isMobile }: Prop
       {/* Seamless infinite dark studio floor */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
         <planeGeometry args={[100, 100]} />
-        <meshStandardMaterial color="#0e0f11" roughness={0.85} metalness={0.06} />
+        <meshStandardMaterial color="#122A27" roughness={0.85} metalness={0.06} />
       </mesh>
 
       {/* Ground contact shadow anchored firmly under component */}
@@ -559,7 +559,7 @@ export default function HeroScene({ progressRef, reducedMotion, isMobile }: Prop
         <mesh ref={hexNutRef} position={[1.82, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
           <cylinderGeometry args={[0.095, 0.095, 0.075, 6]} />
           <meshPhysicalMaterial
-            color="#875e48"
+            color="#CEC49E"
             roughness={0.35}
             metalness={0.82}
             clearcoat={0.25}

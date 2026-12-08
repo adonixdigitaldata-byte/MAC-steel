@@ -92,14 +92,14 @@ export default function RevealImage({
       {/* Mask-based Curtain Overlay (reveals from bottom-up or fades smoothly) */}
       <div
         className={cn(
-          "absolute inset-0 bg-[#0e0f12] pointer-events-none transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          "absolute inset-0 bg-[#122A27] pointer-events-none transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
           isRevealed ? "opacity-0 scale-y-0 origin-top" : "opacity-90 scale-y-100 origin-bottom"
         )}
       />
 
       {/* Subtle Contrast Settle Scrim & Industrial Vignette */}
       <div
-        className="absolute inset-0 bg-gradient-to-t from-[#0e0f12]/80 via-transparent to-[#0e0f12]/30 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-t from-[#122A27]/80 via-transparent to-[#122A27]/30 pointer-events-none"
         style={{ opacity: overlayOpacity }}
       />
     </div>

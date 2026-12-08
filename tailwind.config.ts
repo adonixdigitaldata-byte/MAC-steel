@@ -10,21 +10,21 @@ const config: Config = {
     extend: {
       colors: {
         carbon: {
-          DEFAULT: "#11110F",
-          surface: "#181816",
-          border: "#262623",
-          hover: "#1F1F1D",
+          DEFAULT: "#1A3A36",
+          surface: "#21443F",
+          border: "#2E5750",
+          hover: "#24504A",
         },
         bone: {
-          DEFAULT: "#E7E2D8",
-          surface: "#DFD9CD",
-          muted: "#D5CEBF",
-          border: "#C7C0B0",
+          DEFAULT: "#EEE9DA",
+          surface: "#E6E0CC",
+          muted: "#DAD3BB",
+          border: "#CEC49E",
         },
         accent: {
-          metal: "#96938B",
-          copper: "#875E48",
-          mineral: "#596057",
+          metal: "#9DB0A9",
+          copper: "rgb(var(--accent-copper-rgb) / <alpha-value>)",
+          mineral: "#4F6661",
         },
       },
       fontFamily: {

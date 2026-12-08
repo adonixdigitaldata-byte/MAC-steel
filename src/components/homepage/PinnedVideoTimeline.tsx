@@ -230,14 +230,14 @@ export default function PinnedVideoTimeline({ locale }: PinnedVideoTimelineProps
           className="absolute inset-x-0 top-0 h-[40%] z-[1] pointer-events-none"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(10,11,13,0.96) 0%, rgba(10,11,13,0.70) 50%, rgba(10,11,13,0.0) 100%)",
+              "linear-gradient(to bottom, rgba(18,42,39,0.96) 0%, rgba(18,42,39,0.70) 50%, rgba(18,42,39,0.0) 100%)",
           }}
         />
         <div
           className="absolute inset-0 z-[1] pointer-events-none"
           style={{
             background:
-              "linear-gradient(to top, rgba(10,11,13,0.98) 0%, rgba(10,11,13,0.88) 44%, rgba(10,11,13,0.48) 70%, rgba(10,11,13,0.0) 100%)",
+              "linear-gradient(to top, rgba(18,42,39,0.98) 0%, rgba(18,42,39,0.88) 44%, rgba(18,42,39,0.48) 70%, rgba(18,42,39,0.0) 100%)",
           }}
         />
 
