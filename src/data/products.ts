@@ -202,7 +202,6 @@ export const PRODUCTS: Product[] = [
       "galvanized-angle-frame-standard"
     ]
   },
-  // TODO: replace placeholder image
   {
     "id": "mac-pd-34",
     "slug": "sump-pit-cover",
@@ -249,9 +248,9 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "Sump Pit Cover used in Electrical & Telecom Manholes.",
     "shortDescriptionAr": "غطاء حفرة التجميع يُستخدم في مناهل الكهرباء والاتصالات.",
-    "image": "/placeholder-product.svg",
+    "image": "/sump-pit-cover/sump-pit-cover.jpg",
     "gallery": [
-      "/placeholder-product.svg"
+      "/sump-pit-cover/sump-pit-cover.jpg"
     ],
     "related": [
       "sump-pit-frame-standard",
@@ -387,7 +386,6 @@ export const PRODUCTS: Product[] = [
       "hdg-ladder-support"
     ]
   },
-  // TODO: replace placeholder image
   {
     "id": "mac-pd-35",
     "slug": "cable-rack",
@@ -434,9 +432,9 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "Cable Rack used in Electrical & Telecom Manholes.",
     "shortDescriptionAr": "حامل الكابلات يُستخدم في مناهل الكهرباء والاتصالات.",
-    "image": "/placeholder-product.svg",
+    "image": "/cable-rack/cable-rack.jpg",
     "gallery": [
-      "/placeholder-product.svg"
+      "/cable-rack/cable-rack.jpg"
     ],
     "related": [
       "cable-hanger-rails-ss316-304",
@@ -566,7 +564,6 @@ export const PRODUCTS: Product[] = [
       "pvc-hdg-pipe-sleeves"
     ]
   },
-  // TODO: replace placeholder image
   {
     "id": "mac-pd-36",
     "slug": "cable-hooks",
@@ -613,9 +610,9 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "Cable Hooks used in Electrical & Telecom Manholes.",
     "shortDescriptionAr": "خطافات الكابلات تُستخدم في مناهل الكهرباء والاتصالات.",
-    "image": "/placeholder-product.svg",
+    "image": "/cable-hooks/cable-hooks.jpg",
     "gallery": [
-      "/placeholder-product.svg"
+      "/cable-hooks/cable-hooks.jpg"
     ],
     "related": [
       "cable-rack",
@@ -623,7 +620,6 @@ export const PRODUCTS: Product[] = [
       "cable-hanger-arm-ss316-304"
     ]
   },
-  // TODO: replace placeholder image
   {
     "id": "mac-pd-37",
     "slug": "s-support",
@@ -670,9 +666,9 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "S-Support used in Electrical & Telecom Manholes.",
     "shortDescriptionAr": "دعامة حرف S تُستخدم في مناهل الكهرباء والاتصالات.",
-    "image": "/placeholder-product.svg",
+    "image": "/s-support/s-support.jpg",
     "gallery": [
-      "/placeholder-product.svg"
+      "/s-support/s-support.jpg"
     ],
     "related": [
       "cable-hooks",
@@ -1006,7 +1002,6 @@ export const PRODUCTS: Product[] = [
       "safety-bollard-guard-post"
     ]
   },
-  // TODO: replace placeholder image
   {
     "id": "mac-pd-38",
     "slug": "lead-cable-tag-electric-cables",
@@ -1053,9 +1048,9 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "Lead Cable Tag for Electric Cables used in Cables.",
     "shortDescriptionAr": "بطاقة تعريف رصاصية للكابلات الكهربائية تُستخدم في الكابلات.",
-    "image": "/placeholder-product.svg",
+    "image": "/lead-cable-tag-electric-cables/lead-cable-tag-electric-cables.jpg",
     "gallery": [
-      "/placeholder-product.svg"
+      "/lead-cable-tag-electric-cables/lead-cable-tag-electric-cables.jpg"
     ],
     "related": [
       "cable-pulling-eyelet-ss316-304",
@@ -1315,7 +1310,6 @@ export const PRODUCTS: Product[] = [
       "ss316l-threaded-rods-nuts-washers"
     ]
   },
-  // TODO: replace placeholder image
   {
     "id": "mac-pd-41",
     "slug": "pvc-long-radius-elbow",
@@ -1362,9 +1356,9 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "PVC Long Radius Elbow used in Street Light Pole.",
     "shortDescriptionAr": "كوع PVC بنصف قطر طويل يُستخدم في أعمدة إنارة الشوارع.",
-    "image": "/placeholder-product.svg",
+    "image": "/pvc-long-radius-elbow/pvc-long-radius-elbow.jpg",
     "gallery": [
-      "/placeholder-product.svg"
+      "/pvc-long-radius-elbow/pvc-long-radius-elbow.jpg"
     ],
     "related": [
       "pvc-bell-end",
@@ -2102,7 +2096,6 @@ export const PRODUCTS: Product[] = [
       "pvc-hdg-pipe-sleeves"
     ]
   },
-  // TODO: replace placeholder image
   {
     "id": "mac-pd-47",
     "slug": "bolts-nuts-flange-connections",
@@ -2149,9 +2142,9 @@ export const PRODUCTS: Product[] = [
     ],
     "shortDescription": "Bolts & Nuts for Flange Connections used in Flange Connections.",
     "shortDescriptionAr": "مسامير وصواميل لوصلات الفلانشات تُستخدم في وصلات الفلانشات.",
-    "image": "/placeholder-product.svg",
+    "image": "/bolts-nuts-flange-connections/bolts-nuts-flange-connections.jpg",
     "gallery": [
-      "/placeholder-product.svg"
+      "/bolts-nuts-flange-connections/bolts-nuts-flange-connections.jpg"
     ],
     "related": [
       "l-type-anchor-bolt-ss316l-800x120",
