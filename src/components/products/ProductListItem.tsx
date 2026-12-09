@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Product } from "@/types";
 import { Locale } from "@/config/locales";
 import IconArrow from "@/components/ui/IconArrow";
+import { RFQ_COPY } from "@/lib/rfq-spec";
 import { cn } from "@/lib/utils";
 
 interface ProductListItemProps {
@@ -22,12 +23,13 @@ export default function ProductListItem({
 }: ProductListItemProps) {
   const isRtl = locale === "ar";
   const isBone = world === "bone";
+  const copy = isRtl ? RFQ_COPY.ar : RFQ_COPY.en;
 
   const formattedIndex = typeof index === "number" ? String(index + 1).padStart(2, "0") : "01";
 
   return (
     <Link
-      href={`/${locale}/products/${product.slug}`}
+      href={`/${locale}/products/${product.slug}${product.madeToOrder ? "#product-requirement" : ""}`}
       className={cn(
         "group border p-3.5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 transition-colors duration-200 w-full max-w-full box-border min-w-0",
         isBone
@@ -71,7 +73,7 @@ export default function ProductListItem({
 
       {/* Action Arrow */}
       <div className="flex items-center justify-between md:justify-end space-x-2 rtl:space-x-reverse font-tech text-xs font-bold tracking-widest uppercase group-hover:text-accent-copper pt-2 md:pt-0 shrink-0">
-        <span>{isRtl ? "تفاصيل" : "DETAILS"}</span>
+        <span>{product.madeToOrder ? copy.specifyRequirement : (isRtl ? "تفاصيل" : "DETAILS")}</span>
         <span className="transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1 shrink-0">
           <IconArrow locale={locale} size={16} />
         </span>

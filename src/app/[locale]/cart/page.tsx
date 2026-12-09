@@ -14,6 +14,14 @@ import {
   saveStoredCustomerInfo,
 } from "@/lib/cart";
 import { openWhatsApp } from "@/lib/whatsapp";
+import {
+  clampSpecInput,
+  getCartItemKey,
+  isValidRequiredSpec,
+  MAX_SPEC_LENGTH,
+  RFQ_COPY,
+  sanitizeSpec,
+} from "@/lib/rfq-spec";
 import PageHero from "@/components/layout/PageHero";
 import TechnicalLabel from "@/components/ui/TechnicalLabel";
 import { Container, Section } from "@/components/ui/Container";
@@ -26,6 +34,7 @@ export default function CartPage() {
   const localeStr = (params?.locale as string) || "en";
   const locale = (isValidLocale(localeStr) ? localeStr : "en") as Locale;
   const isRtl = locale === "ar";
+  const copy = isRtl ? RFQ_COPY.ar : RFQ_COPY.en;
 
   const {
     items,
@@ -33,6 +42,7 @@ export default function CartPage() {
     totalQuantity,
     rfqReference,
     updateQuantity,
+    updateSpec,
     removeItem,
     clearAll,
   } = useCart();
@@ -73,8 +83,16 @@ export default function CartPage() {
     setTimeout(() => setToastMessage(null), 3000);
   };
 
+  const hasMissingMadeToOrderSpec = items.some(
+    (item) => item.product.madeToOrder && !isValidRequiredSpec(item.spec)
+  );
+
   const handleCopyRFQ = () => {
     if (items.length === 0) return;
+    if (hasMissingMadeToOrderSpec) {
+      setErrorMessage(copy.cartRequirementBlocked);
+      return;
+    }
     const text = generateRFQPlainText(items, formData, rfqReference, isRtl);
     navigator.clipboard.writeText(text);
     showToast(isRtl ? "تم نسخ نص طلب التسعير إلى الحافظة ✓" : "RFQ schedule copied to clipboard ✓");
@@ -103,6 +121,11 @@ export default function CartPage() {
       setErrorMessage(
         isRtl ? "سلة RFQ فارغة. يرجى إضافة عناصر أولاً." : "Your RFQ list is empty. Add products first."
       );
+      return;
+    }
+
+    if (hasMissingMadeToOrderSpec) {
+      setErrorMessage(copy.cartRequirementBlocked);
       return;
     }
 
@@ -247,80 +270,116 @@ export default function CartPage() {
                   {items.map((item, index) => {
                     const p = item.product;
                     const formattedIdx = String(index + 1).padStart(2, "0");
+                    const itemKey = getCartItemKey(p.id, item.spec);
+                    const cleanSpec = sanitizeSpec(item.spec);
+                    const stockSize = isRtl ? (p.stockSizeAr || p.stockSize) : p.stockSize;
+                    const missingMto = Boolean(p.madeToOrder && !isValidRequiredSpec(cleanSpec));
 
                     return (
                       <div
-                        key={p.id}
-                        className="border border-bone-border bg-bone-surface p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6 hover:border-carbon/30 transition-all duration-200 group"
+                        key={itemKey}
+                        className="border border-bone-border bg-bone-surface p-4 sm:p-6 space-y-4 hover:border-carbon/30 transition-all duration-200 group"
                       >
-                        {/* Media Thumbnail & Number */}
-                        <div className="flex items-center space-x-4 rtl:space-x-reverse min-w-0 w-full sm:w-auto">
-                          <span className="font-tech text-xs font-bold text-accent-mineral border border-bone-border px-2 py-1 shrink-0">
-                            {formattedIdx}
-                          </span>
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6">
+                          {/* Media Thumbnail & Number */}
+                          <div className="flex items-center space-x-4 rtl:space-x-reverse min-w-0 w-full sm:w-auto">
+                            <span className="font-tech text-xs font-bold text-accent-mineral border border-bone-border px-2 py-1 shrink-0">
+                              {formattedIdx}
+                            </span>
 
-                          <div className="relative w-16 h-16 sm:w-20 sm:h-20 shrink-0 border border-bone-border bg-world-bone overflow-hidden">
-                            {p.image ? (
-                              <Image
-                                src={p.image}
-                                alt={p.name}
-                                fill
-                                className="object-cover"
-                                sizes="80px"
-                              />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center font-tech text-[9px] text-accent-mineral">
-                                CAD SPEC
-                              </div>
-                            )}
+                            <div className="relative w-16 h-16 sm:w-20 sm:h-20 shrink-0 border border-bone-border bg-world-bone overflow-hidden">
+                              {p.image ? (
+                                <Image
+                                  src={p.image}
+                                  alt={p.name}
+                                  fill
+                                  className="object-cover"
+                                  sizes="80px"
+                                />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center font-tech text-[9px] text-accent-mineral">
+                                  CAD SPEC
+                                </div>
+                              )}
+                            </div>
+
+                            {/* Identity */}
+                            <div className="min-w-0 flex-1">
+                              <span className="font-tech text-[10px] text-accent-copper font-bold block uppercase truncate">
+                                {p.partNumber}
+                              </span>
+                              <Link
+                                href={`/${locale}/products/${p.slug}`}
+                                className="font-display text-base sm:text-xl text-carbon uppercase block hover:text-accent-copper transition-colors truncate"
+                              >
+                                {isRtl ? p.nameAr : p.name}
+                              </Link>
+                              <span className="font-tech text-[10px] text-accent-mineral block truncate">
+                                {p.finish || p.material || "SS 316L Standard"}
+                              </span>
+                            </div>
                           </div>
 
-                          {/* Identity */}
-                          <div className="min-w-0 flex-1">
-                            <span className="font-tech text-[10px] text-accent-copper font-bold block uppercase truncate">
-                              {p.partNumber}
-                            </span>
-                            <Link
-                              href={`/${locale}/products/${p.slug}`}
-                              className="font-display text-base sm:text-xl text-carbon uppercase block hover:text-accent-copper transition-colors truncate"
+                          {/* Quantity Controls & Remove Action */}
+                          <div className="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto border-t sm:border-t-0 pt-3 sm:pt-0 border-bone-border/50">
+                            <div className="flex items-center border border-bone-border bg-world-bone font-tech">
+                              <button
+                                onClick={() => updateQuantity(p.id, item.quantity - 1, item.spec)}
+                                className="w-8 h-8 flex items-center justify-center font-bold text-sm text-carbon hover:bg-carbon/10 transition-colors"
+                                aria-label="Decrease quantity"
+                              >
+                                -
+                              </button>
+                              <span className="w-10 text-center font-bold text-xs text-carbon font-mono">
+                                {item.quantity}
+                              </span>
+                              <button
+                                onClick={() => updateQuantity(p.id, item.quantity + 1, item.spec)}
+                                className="w-8 h-8 flex items-center justify-center font-bold text-sm text-carbon hover:bg-carbon/10 transition-colors"
+                                aria-label="Increase quantity"
+                              >
+                                +
+                              </button>
+                            </div>
+
+                            <button
+                              onClick={() => removeItem(p.id, item.spec)}
+                              className="font-tech text-xs text-accent-mineral hover:text-accent-copper uppercase transition-colors"
+                              aria-label="Remove item"
                             >
-                              {isRtl ? p.nameAr : p.name}
-                            </Link>
-                            <span className="font-tech text-[10px] text-accent-mineral block truncate">
-                              {p.finish || p.material || "SS 316L Standard"}
-                            </span>
+                              ✕
+                            </button>
                           </div>
                         </div>
 
-                        {/* Quantity Controls & Remove Action */}
-                        <div className="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto border-t sm:border-t-0 pt-3 sm:pt-0 border-bone-border/50">
-                          <div className="flex items-center border border-bone-border bg-world-bone font-tech">
-                            <button
-                              onClick={() => updateQuantity(p.id, item.quantity - 1)}
-                              className="w-8 h-8 flex items-center justify-center font-bold text-sm text-carbon hover:bg-carbon/10 transition-colors"
-                              aria-label="Decrease quantity"
-                            >
-                              -
-                            </button>
-                            <span className="w-10 text-center font-bold text-xs text-carbon font-mono">
-                              {item.quantity}
+                        {/* Inline Requirement Editor */}
+                        <div className="pt-3 border-t border-bone-border/50 space-y-1.5 font-tech text-xs">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-[10px] text-accent-mineral uppercase font-bold">
+                              {cleanSpec
+                                ? `${copy.requirementLabel}:`
+                                : stockSize
+                                ? `${copy.stockSizeLabel}: ${stockSize}`
+                                : `${copy.requirementLabel}:`}
                             </span>
-                            <button
-                              onClick={() => updateQuantity(p.id, item.quantity + 1)}
-                              className="w-8 h-8 flex items-center justify-center font-bold text-sm text-carbon hover:bg-carbon/10 transition-colors"
-                              aria-label="Increase quantity"
-                            >
-                              +
-                            </button>
+                            {missingMto && (
+                              <span className="text-[10px] text-red-600 font-bold uppercase">
+                                {copy.requirementNeeded}
+                              </span>
+                            )}
                           </div>
-
-                          <button
-                            onClick={() => removeItem(p.id)}
-                            className="font-tech text-xs text-accent-mineral hover:text-accent-copper uppercase transition-colors"
-                            aria-label="Remove item"
-                          >
-                            ✕
-                          </button>
+                          <input
+                            type="text"
+                            maxLength={MAX_SPEC_LENGTH}
+                            value={item.spec ?? ""}
+                            onChange={(e) => updateSpec(p.id, item.spec, clampSpecInput(e.target.value))}
+                            placeholder={copy.editRequirementPlaceholder}
+                            aria-label={`${copy.yourRequirement} - ${isRtl ? p.nameAr : p.name}`}
+                            className={cn(
+                              "w-full px-3 py-2 bg-world-bone text-carbon border font-body text-xs placeholder:text-carbon/45 focus:outline-none focus:ring-2 focus:ring-accent-copper",
+                              missingMto ? "border-red-600 focus:ring-red-600" : "border-bone-border"
+                            )}
+                          />
                         </div>
                       </div>
                     );

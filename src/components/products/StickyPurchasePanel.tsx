@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { Product } from "@/types";
 import { Locale } from "@/config/locales";
 import { useCart } from "@/components/cart";
 import TechnicalLabel from "@/components/ui/TechnicalLabel";
+import RequirementField from "@/components/products/RequirementField";
+import { isValidRequiredSpec, RFQ_COPY, sanitizeSpec } from "@/lib/rfq-spec";
 import { cn } from "@/lib/utils";
 
 interface StickyPurchasePanelProps {
@@ -15,12 +17,38 @@ interface StickyPurchasePanelProps {
 
 export default function StickyPurchasePanel({ product, locale }: StickyPurchasePanelProps) {
   const isRtl = locale === "ar";
-  const { addItem, openMiniCart } = useCart();
+  const copy = isRtl ? RFQ_COPY.ar : RFQ_COPY.en;
+  const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
+  const [spec, setSpec] = useState("");
+  const [specError, setSpecError] = useState<string | null>(null);
   const [added, setAdded] = useState(false);
 
-  const handleAddToCart = (openDrawer = false) => {
-    addItem(product, quantity, openDrawer);
+  const desktopTextareaRef = useRef<HTMLTextAreaElement>(null);
+  const mobileTextareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const handleSpecChange = (val: string) => {
+    setSpec(val);
+    if (specError && (!product.madeToOrder || isValidRequiredSpec(val))) {
+      setSpecError(null);
+    }
+  };
+
+  const handleAddToCart = (openDrawer = false, source: "desktop" | "mobile" = "desktop") => {
+    if (product.madeToOrder && !isValidRequiredSpec(spec)) {
+      setSpecError(copy.requiredError);
+      const targetRef = source === "mobile" ? mobileTextareaRef : desktopTextareaRef;
+      const el = targetRef.current;
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => el.focus(), 150);
+      }
+      return;
+    }
+
+    const cleanSpec = sanitizeSpec(spec);
+    addItem(product, quantity, openDrawer, cleanSpec || undefined);
+    setSpecError(null);
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };
@@ -30,6 +58,25 @@ export default function StickyPurchasePanel({ product, locale }: StickyPurchaseP
 
   return (
     <>
+      {/* 0. MOBILE INLINE REQUIREMENT INPUT (Always visible above mobile bar) */}
+      <div id="product-requirement" className="lg:hidden border border-bone-border bg-bone-surface p-5 space-y-4 font-tech text-xs scroll-mt-28">
+        <div className="flex justify-between items-center pb-2 border-b border-bone-border">
+          <TechnicalLabel variant="copper">{copy.yourRequirement}</TechnicalLabel>
+          <span className="text-[10px] text-accent-mineral font-mono">
+            {product.partNumber}
+          </span>
+        </div>
+        <RequirementField
+          product={product}
+          locale={locale}
+          value={spec}
+          onChange={handleSpecChange}
+          error={specError}
+          textareaRef={mobileTextareaRef}
+          idPrefix="mobile"
+        />
+      </div>
+
       {/* 1. DESKTOP STICKY PURCHASE PANEL (In right sidebar column) */}
       <div className="hidden lg:block sticky top-28 border border-bone-border bg-bone-surface p-6 font-tech text-xs space-y-6 select-none shadow-sm">
         <div className="flex justify-between items-center pb-3 border-b border-bone-border">
@@ -96,19 +143,30 @@ export default function StickyPurchasePanel({ product, locale }: StickyPurchaseP
           </div>
         </div>
 
+        {/* Requirement Input (Stock size example + Your requirement textarea) */}
+        <RequirementField
+          product={product}
+          locale={locale}
+          value={spec}
+          onChange={handleSpecChange}
+          error={specError}
+          textareaRef={desktopTextareaRef}
+          idPrefix="desktop"
+        />
+
         {/* Action Buttons */}
         <div className="space-y-3 pt-2">
           <button
-            onClick={() => handleAddToCart(true)}
+            onClick={() => handleAddToCart(true, "desktop")}
             className={cn(
-              "w-full py-4 text-xs font-tech font-bold tracking-widest uppercase transition-all duration-200 border flex items-center justify-center gap-2",
+              "w-full py-4 text-xs font-tech font-bold tracking-widest uppercase transition-all duration-200 border flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-accent-copper",
               added
                 ? "bg-accent-copper text-bone border-accent-copper shadow-md"
                 : "bg-carbon text-bone border-carbon hover:bg-bone hover:text-carbon"
             )}
           >
             <span className="w-2 h-2 rounded-full bg-accent-copper" />
-            <span>{added ? (isRtl ? "تمت الإضافة لـ RFQ ✓" : "ADDED TO RFQ ✓") : (isRtl ? "إضافة لطلب التسعير" : "Add to Cart")}</span>
+            <span>{added ? copy.addedToRfq : copy.addToRfq}</span>
           </button>
 
           <Link
@@ -151,15 +209,15 @@ export default function StickyPurchasePanel({ product, locale }: StickyPurchaseP
 
         {/* Add to Cart Button */}
         <button
-          onClick={() => handleAddToCart(false)}
+          onClick={() => handleAddToCart(false, "mobile")}
           className={cn(
-            "px-4 py-2.5 font-tech text-xs font-bold uppercase tracking-wider border shrink-0 transition-all duration-200 touch-feedback",
+            "px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider border transition-all shrink-0 touch-feedback",
             added
-              ? "bg-accent-copper text-bone border-accent-copper shadow-md"
-              : "bg-bone text-carbon border-bone active:scale-95 hover:border-accent-copper"
+              ? "bg-accent-copper text-bone border-accent-copper"
+              : "bg-bone text-carbon border-bone"
           )}
         >
-          {added ? (isRtl ? "تمت الإضافة لـ RFQ ✓" : "ADDED TO RFQ ✓") : (isRtl ? "إضافة لـ RFQ" : "Add to Cart")}
+          {added ? (isRtl ? "تم ✓" : "ADDED ✓") : (isRtl ? "أضف لـ RFQ" : "ADD TO RFQ")}
         </button>
       </div>
     </>

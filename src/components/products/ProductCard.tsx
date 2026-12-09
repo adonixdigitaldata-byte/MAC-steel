@@ -8,6 +8,7 @@ import TechnicalLabel from "@/components/ui/TechnicalLabel";
 import IconArrow from "@/components/ui/IconArrow";
 import { useCart } from "@/components/cart";
 import { cn } from "@/lib/utils";
+import { RFQ_COPY } from "@/lib/rfq-spec";
 import Link from "next/link";
 
 interface ProductCardProps {
@@ -27,12 +28,14 @@ export default function ProductCard({
 }: ProductCardProps) {
   const isRtl = locale === "ar";
   const isBone = world === "bone";
+  const copy = isRtl ? RFQ_COPY.ar : RFQ_COPY.en;
   const { addItem, items } = useCart();
   const [added, setAdded] = useState(false);
 
-  // Check if item is already in cart and derive current quantity
-  const cartItem = items.find((i) => i.product.id === product.id);
-  const currentQty = cartItem ? cartItem.quantity : 0;
+  // Check total quantity of this product across all spec lines
+  const currentQty = items
+    .filter((i) => i.product.id === product.id)
+    .reduce((sum, i) => sum + i.quantity, 0);
 
   const formattedIndex = typeof index === "number" ? String(index + 1).padStart(2, "0") : undefined;
 
@@ -120,29 +123,44 @@ export default function ProductCard({
             </span>
           </span>
 
-          <button
-            onClick={handleAddToCart}
-            className={cn(
-              "font-tech text-[8px] xs:text-[9px] sm:text-[10px] uppercase px-2 sm:px-2.5 py-1.5 border transition-all duration-200 select-none flex items-center justify-center gap-1 shrink-0 touch-feedback w-full sm:w-auto",
-              added
-                ? "bg-accent-copper text-bone border-accent-copper shadow-lg scale-105"
-                : currentQty > 0
-                ? "bg-carbon text-accent-copper border-accent-copper/70"
-                : isBone
-                ? "bg-carbon text-bone border-carbon hover:bg-bone hover:text-carbon"
-                : "bg-bone text-carbon border-bone hover:bg-carbon hover:text-bone"
-            )}
-            aria-label={`Add ${product.name} to RFQ`}
-          >
-            <span className={cn("w-1.5 h-1.5 rounded-full shrink-0", added ? "bg-bone animate-ping" : "bg-accent-copper")} />
-            <span className="font-bold truncate">
-              {added
-                ? (isRtl ? "+1 تمت الإضافة" : "+1 ADDED")
-                : currentQty > 0
-                ? (isRtl ? `(${currentQty}) +1` : `IN CART (${currentQty})`)
-                : (isRtl ? "إضافة لـ RFQ" : "Add to RFQ")}
-            </span>
-          </button>
+          {product.madeToOrder ? (
+            <Link
+              href={`/${locale}/products/${product.slug}#product-requirement`}
+              className={cn(
+                "font-tech text-[8px] xs:text-[9px] sm:text-[10px] uppercase px-2 sm:px-2.5 py-1.5 border transition-all duration-200 select-none flex items-center justify-center gap-1 shrink-0 touch-feedback w-full sm:w-auto focus:outline-none focus:ring-2 focus:ring-accent-copper",
+                isBone
+                  ? "bg-carbon text-bone border-carbon hover:bg-bone hover:text-carbon"
+                  : "bg-bone text-carbon border-bone hover:bg-carbon hover:text-bone"
+              )}
+            >
+              <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-accent-copper" />
+              <span className="font-bold truncate">{copy.specifyRequirement}</span>
+            </Link>
+          ) : (
+            <button
+              onClick={handleAddToCart}
+              className={cn(
+                "font-tech text-[8px] xs:text-[9px] sm:text-[10px] uppercase px-2 sm:px-2.5 py-1.5 border transition-all duration-200 select-none flex items-center justify-center gap-1 shrink-0 touch-feedback w-full sm:w-auto focus:outline-none focus:ring-2 focus:ring-accent-copper",
+                added
+                  ? "bg-accent-copper text-bone border-accent-copper shadow-lg scale-105"
+                  : currentQty > 0
+                  ? "bg-carbon text-accent-copper border-accent-copper/70"
+                  : isBone
+                  ? "bg-carbon text-bone border-carbon hover:bg-bone hover:text-carbon"
+                  : "bg-bone text-carbon border-bone hover:bg-carbon hover:text-bone"
+              )}
+              aria-label={`Add ${product.name} to RFQ`}
+            >
+              <span className={cn("w-1.5 h-1.5 rounded-full shrink-0", added ? "bg-bone animate-ping" : "bg-accent-copper")} />
+              <span className="font-bold truncate">
+                {added
+                  ? (isRtl ? "+1 تمت الإضافة" : "+1 ADDED")
+                  : currentQty > 0
+                  ? (isRtl ? `(${currentQty}) +1` : `IN CART (${currentQty})`)
+                  : copy.addToRfq}
+              </span>
+            </button>
+          )}
         </div>
       </div>
     </div>

@@ -7,6 +7,7 @@ import { Locale } from "@/config/locales";
 import { useCart } from "./CartContext";
 import TechnicalLabel from "@/components/ui/TechnicalLabel";
 import ProductPlaceholder from "@/components/ui/ProductPlaceholder";
+import { getCartItemKey, isValidRequiredSpec, RFQ_COPY, sanitizeSpec } from "@/lib/rfq-spec";
 import { cn } from "@/lib/utils";
 
 interface MiniCartDrawerProps {
@@ -25,6 +26,7 @@ export default function MiniCartDrawer({ locale }: MiniCartDrawerProps) {
   } = useCart();
 
   const isRtl = locale === "ar";
+  const copy = isRtl ? RFQ_COPY.ar : RFQ_COPY.en;
   const touchStartY = React.useRef(0);
   const touchCurrentY = React.useRef(0);
 
@@ -116,9 +118,14 @@ export default function MiniCartDrawer({ locale }: MiniCartDrawerProps) {
           ) : (
             items.map((item) => {
               const p = item.product;
+              const itemKey = getCartItemKey(p.id, item.spec);
+              const cleanSpec = sanitizeSpec(item.spec);
+              const stockSize = isRtl ? (p.stockSizeAr || p.stockSize) : p.stockSize;
+              const missingMto = Boolean(p.madeToOrder && !isValidRequiredSpec(cleanSpec));
+
               return (
                 <div
-                  key={p.id}
+                  key={itemKey}
                   className="border border-carbon-border bg-carbon-surface p-4 flex gap-4 items-start"
                 >
                   {/* Thumbnail */}
@@ -149,12 +156,25 @@ export default function MiniCartDrawer({ locale }: MiniCartDrawerProps) {
                     <span className="text-[10px] text-accent-metal block truncate">
                       {p.finish || p.material || "SS 316L"}
                     </span>
+                    {cleanSpec ? (
+                      <p className="text-[11px] text-accent-copper font-body break-words">
+                        {copy.requirementLabel}: {cleanSpec}
+                      </p>
+                    ) : missingMto ? (
+                      <p className="text-[11px] text-red-400 font-body font-semibold">
+                        {copy.requirementNeeded}
+                      </p>
+                    ) : stockSize ? (
+                      <p className="text-[11px] text-accent-metal font-body break-words">
+                        {copy.stockSizeLabel}: {stockSize}
+                      </p>
+                    ) : null}
 
                     {/* Quantity Selector & Remove */}
                     <div className="flex items-center justify-between pt-2">
                       <div className="flex items-center border border-carbon-border bg-carbon">
                         <button
-                          onClick={() => updateQuantity(p.id, item.quantity - 1)}
+                          onClick={() => updateQuantity(p.id, item.quantity - 1, item.spec)}
                           className="w-6 h-6 flex items-center justify-center text-bone hover:bg-white/10"
                         >
                           -
@@ -163,7 +183,7 @@ export default function MiniCartDrawer({ locale }: MiniCartDrawerProps) {
                           {item.quantity}
                         </span>
                         <button
-                          onClick={() => updateQuantity(p.id, item.quantity + 1)}
+                          onClick={() => updateQuantity(p.id, item.quantity + 1, item.spec)}
                           className="w-6 h-6 flex items-center justify-center text-bone hover:bg-white/10"
                         >
                           +
@@ -171,7 +191,7 @@ export default function MiniCartDrawer({ locale }: MiniCartDrawerProps) {
                       </div>
 
                       <button
-                        onClick={() => removeItem(p.id)}
+                        onClick={() => removeItem(p.id, item.spec)}
                         className="text-[10px] text-accent-metal hover:text-bone uppercase underline"
                       >
                         {isRtl ? "حذف" : "REMOVE"}

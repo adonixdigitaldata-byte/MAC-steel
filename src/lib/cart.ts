@@ -1,5 +1,6 @@
 import { CartItem, Product } from "@/types";
 import { SITE_CONFIG } from "@/data/config";
+import { sanitizeSpec } from "@/lib/rfq-spec";
 
 const CART_STORAGE_KEY = "mac_rfq_cart_v1";
 const RFQ_SESSION_KEY = "mac_rfq_session_ref";
@@ -23,7 +24,15 @@ export function getStoredCart(): CartItem[] {
       return [];
     }
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+    // Backward-compatible: old saved carts without `spec` load cleanly
+    return parsed
+      .filter((item) => item && item.product && item.product.id && typeof item.quantity === "number")
+      .map((item) => ({
+        product: item.product,
+        quantity: Math.max(1, item.quantity),
+        ...(typeof item.spec === "string" && sanitizeSpec(item.spec) ? { spec: sanitizeSpec(item.spec) } : {}),
+      }));
   } catch {
     return [];
   }
@@ -60,8 +69,11 @@ export function saveStoredCustomerInfo(info: ProjectInformation): void {
   }
 }
 
-export function addToCart(cart: CartItem[], product: Product, quantity = 1): CartItem[] {
-  const existingIndex = cart.findIndex((item) => item.product.id === product.id);
+export function addToCart(cart: CartItem[], product: Product, quantity = 1, spec?: string): CartItem[] {
+  const cleanSpec = sanitizeSpec(spec);
+  const existingIndex = cart.findIndex(
+    (item) => item.product.slug === product.slug && sanitizeSpec(item.spec) === cleanSpec
+  );
   if (existingIndex > -1) {
     const updated = [...cart];
     updated[existingIndex] = {
@@ -70,18 +82,50 @@ export function addToCart(cart: CartItem[], product: Product, quantity = 1): Car
     };
     return updated;
   }
-  return [...cart, { product, quantity }];
+  return [...cart, { product, quantity, ...(cleanSpec ? { spec: cleanSpec } : {}) }];
 }
 
-export function updateCartQuantity(cart: CartItem[], productId: string, quantity: number): CartItem[] {
+export function updateCartQuantity(
+  cart: CartItem[],
+  productId: string,
+  quantity: number,
+  spec?: string
+): CartItem[] {
+  const cleanSpec = spec !== undefined ? sanitizeSpec(spec) : undefined;
+  const matches = (item: CartItem) =>
+    item.product.id === productId && (cleanSpec === undefined || sanitizeSpec(item.spec) === cleanSpec);
+
   if (quantity <= 0) {
-    return cart.filter((item) => item.product.id !== productId);
+    return cart.filter((item) => !matches(item));
   }
-  return cart.map((item) => (item.product.id === productId ? { ...item, quantity } : item));
+  return cart.map((item) => (matches(item) ? { ...item, quantity } : item));
 }
 
-export function removeFromCart(cart: CartItem[], productId: string): CartItem[] {
-  return cart.filter((item) => item.product.id !== productId);
+export function updateCartItemSpec(
+  cart: CartItem[],
+  productId: string,
+  oldSpec: string | undefined,
+  newSpec: string
+): CartItem[] {
+  const cleanOld = sanitizeSpec(oldSpec);
+  const cleanNew = sanitizeSpec(newSpec);
+  return cart.map((item) => {
+    if (item.product.id === productId && sanitizeSpec(item.spec) === cleanOld) {
+      return {
+        product: item.product,
+        quantity: item.quantity,
+        ...(cleanNew ? { spec: cleanNew } : {}),
+      };
+    }
+    return item;
+  });
+}
+
+export function removeFromCart(cart: CartItem[], productId: string, spec?: string): CartItem[] {
+  const cleanSpec = spec !== undefined ? sanitizeSpec(spec) : undefined;
+  return cart.filter(
+    (item) => !(item.product.id === productId && (cleanSpec === undefined || sanitizeSpec(item.spec) === cleanSpec))
+  );
 }
 
 export function clearCart(): void {
@@ -107,6 +151,21 @@ export function getSessionRFQReference(): string {
   }
 }
 
+export function formatRFQItemLine(item: CartItem, idx: number, isRtl = false): string {
+  const p = item.product;
+  const name = isRtl ? p.nameAr : p.name;
+  const mat = p.grade && p.grade !== "Not specified" ? p.grade : p.material && p.material !== "Not specified" ? p.material : "";
+  const matSuffix = mat ? ` (${mat})` : "";
+  const cleanSpec = sanitizeSpec(item.spec);
+  const stock = isRtl ? (p.stockSizeAr || p.stockSize) : p.stockSize;
+  const reqPart = cleanSpec
+    ? ` - ${isRtl ? "المتطلبات" : "Requirement"}: ${cleanSpec}`
+    : stock
+    ? ` - ${isRtl ? "المقاس القياسي" : "Stock size"}: ${stock}`
+    : "";
+  return `${idx + 1}. ${name}${matSuffix} - Qty ${item.quantity}${reqPart}`;
+}
+
 /**
  * Format plain text RFQ summary for clipboard copying
  */
@@ -116,16 +175,7 @@ export function generateRFQPlainText(
   rfqRef: string,
   isRtl: boolean = false
 ): string {
-  const productList = items
-    .map((item, idx) => {
-      const p = item.product;
-      const name = isRtl ? p.nameAr : p.name;
-      const partNo = p.partNumber || p.id;
-      const finish = p.finish ? `\n   Finish: ${p.finish}` : "";
-      const material = p.material ? `\n   Material: ${p.material}` : "";
-      return `${idx + 1}. ${name}\n   Part No: ${partNo}\n   Qty: ${item.quantity}${finish}${material}`;
-    })
-    .join("\n\n");
+  const productList = items.map((item, idx) => formatRFQItemLine(item, idx, isRtl)).join("\n");
 
   const lines = [
     `METALLO ARABIA COMPANY (MAC) RFQ SPECIFICATION`,
@@ -159,16 +209,7 @@ export function generateWhatsAppRFQUrl(
 ): string {
   const phone = SITE_CONFIG.whatsappNumber.replace(/[^0-9]/g, "");
 
-  const productList = items
-    .map((item, idx) => {
-      const p = item.product;
-      const name = isRtl ? p.nameAr : p.name;
-      const partNo = p.partNumber || p.id;
-      const finish = p.finish ? `\n   Finish: ${p.finish}` : "";
-      const material = p.material ? `\n   Material: ${p.material}` : "";
-      return `${idx + 1}. ${name}\n   Part No: ${partNo}\n   Qty: ${item.quantity}${finish}${material}`;
-    })
-    .join("\n\n");
+  const productList = items.map((item, idx) => formatRFQItemLine(item, idx, isRtl)).join("\n");
 
   const messageLines = [
     isRtl ? "مرحباً فريق شركة ميتالو أرابيا (MAC)،" : "Hello Metallo Arabia Company Team,",

@@ -70,7 +70,8 @@ export const PRODUCTS: Product[] = [
       "cell-top-bottom-plates-1300mm-50mm",
       "epoxy-coated-mud-bucket",
       "galvanized-angle-frame-standard"
-    ]
+    ],
+    "stockSize": "Clear Opening 300x300 mm, Over Base 360x360 mm, 8mm Thk"
   },
   {
     "id": "mac-pd-27",
@@ -136,7 +137,8 @@ export const PRODUCTS: Product[] = [
       "cell-top-bottom-plates-1300mm-50mm",
       "epoxy-coated-mud-bucket",
       "galvanized-angle-frame-standard"
-    ]
+    ],
+    "stockSize": "Clear Opening 300x300 mm, Over Base 360x360 mm, 8mm Thk"
   },
   {
     "id": "mac-pd-29",
@@ -200,7 +202,8 @@ export const PRODUCTS: Product[] = [
       "cell-top-bottom-plates-1300mm-50mm",
       "epoxy-coated-mud-bucket",
       "galvanized-angle-frame-standard"
-    ]
+    ],
+    "stockSize": "345 mm x 345 mm x 8mm Thick, Height 25 mm"
   },
   {
     "id": "mac-pd-34",
@@ -256,7 +259,8 @@ export const PRODUCTS: Product[] = [
       "sump-pit-frame-standard",
       "sump-pit-frame-12mm-anchor",
       "sump-pit-gratings"
-    ]
+    ],
+    "stockSize": "400x400x8 mm thick"
   },
   {
     "id": "mac-pd-01",
@@ -326,7 +330,8 @@ export const PRODUCTS: Product[] = [
       "stainless-steel-grab-bars",
       "hdg-ladder-support",
       "hdg-manhole-ladder"
-    ]
+    ],
+    "stockSize": "Height 275 mm, Base Width 235 mm, Eyelet 95 mm, Rod Ø20 mm"
   },
   {
     "id": "mac-pd-32",
@@ -384,7 +389,8 @@ export const PRODUCTS: Product[] = [
       "cable-pulling-eyelet-ss316-304",
       "stainless-steel-grab-bars",
       "hdg-ladder-support"
-    ]
+    ],
+    "stockSize": "41 mm x 41 mm x 3 mm, Slot 14 mm, Available Lengths 600mm–1700mm"
   },
   {
     "id": "mac-pd-35",
@@ -440,7 +446,8 @@ export const PRODUCTS: Product[] = [
       "cable-hanger-rails-ss316-304",
       "cable-hanger-arm-ss316-304",
       "cable-hooks"
-    ]
+    ],
+    "stockSize": "LX 40 x 20 x 4 mm THK"
   },
   {
     "id": "mac-pd-31",
@@ -504,7 +511,8 @@ export const PRODUCTS: Product[] = [
       "cable-pulling-eyelet-ss316-304",
       "stainless-steel-grab-bars",
       "hdg-ladder-support"
-    ]
+    ],
+    "stockSize": "Channel 51x41x3mm, Welded Base Plate 6mm, Standard Lengths 120/250/500mm"
   },
   {
     "id": "mac-pd-17",
@@ -562,7 +570,8 @@ export const PRODUCTS: Product[] = [
       "stainless-steel-hose-clamps",
       "pe-pipe-casing-spacers",
       "pvc-hdg-pipe-sleeves"
-    ]
+    ],
+    "stockSize": "4\" Cable Radius Saddle Seat"
   },
   {
     "id": "mac-pd-36",
@@ -618,7 +627,8 @@ export const PRODUCTS: Product[] = [
       "cable-rack",
       "s-support",
       "cable-hanger-arm-ss316-304"
-    ]
+    ],
+    "stockSize": "279.4 x 38 x 4 mm THK"
   },
   {
     "id": "mac-pd-37",
@@ -674,7 +684,8 @@ export const PRODUCTS: Product[] = [
       "cable-hooks",
       "cable-rack",
       "cable-hanger-rails-ss316-304"
-    ]
+    ],
+    "stockSize": "75 x 75 x 10 mm THK"
   },
   {
     "id": "mac-pd-23",
@@ -738,7 +749,8 @@ export const PRODUCTS: Product[] = [
       "cable-pulling-eyelet-ss316-304",
       "stainless-steel-grab-bars",
       "hdg-ladder-support"
-    ]
+    ],
+    "stockSize": "75 mm x 325 mm x 75 mm x 400 mm, Ø20 mm Rung"
   },
   {
     "id": "mac-pd-14",
@@ -802,7 +814,8 @@ export const PRODUCTS: Product[] = [
       "cable-pulling-eyelet-ss316-304",
       "stainless-steel-grab-bars",
       "hdg-ladder-support"
-    ]
+    ],
+    "stockSize": "75 mm x 325 mm x 75 mm x 400 mm, Ø20 mm Rung"
   },
   {
     "id": "mac-pd-09",
@@ -872,7 +885,8 @@ export const PRODUCTS: Product[] = [
       "cable-pulling-eyelet-ss316-304",
       "stainless-steel-grab-bars",
       "hdg-ladder-support"
-    ]
+    ],
+    "stockSize": "Length 2235 mm, Width 355 mm, Rail 6mm Thk, Rungs Ø25mm"
   },
   {
     "id": "mac-pd-08",
@@ -936,7 +950,8 @@ export const PRODUCTS: Product[] = [
       "cable-pulling-eyelet-ss316-304",
       "stainless-steel-grab-bars",
       "hdg-manhole-ladder"
-    ]
+    ],
+    "stockSize": "Ø20mm, Dimensions 150 mm x 275 mm x 100 mm x 390 mm"
   },
   {
     "id": "mac-pd-13",
@@ -1000,7 +1015,8 @@ export const PRODUCTS: Product[] = [
       "frp-ladders-safety-cages",
       "marker-post-warning-tape",
       "safety-bollard-guard-post"
-    ]
+    ],
+    "stockSize": "Directional 300x300mm, Name Plate 100x300mm, Sticker 300x60mm"
   },
   {
     "id": "mac-pd-38",
@@ -1056,7 +1072,8 @@ export const PRODUCTS: Product[] = [
       "cable-pulling-eyelet-ss316-304",
       "cable-rack",
       "cable-hooks"
-    ]
+    ],
+    "stockSize": "2 mm"
   },
   {
     "id": "mac-pd-39",
@@ -1070,15 +1087,15 @@ export const PRODUCTS: Product[] = [
     "documentRef": "MAC-TDS-2026",
     "material": "Concrete",
     "grade": "Concrete",
-    "size": "As per project requirement",
+    "size": "Made to order: tell us your size",
     "application": "Electrical & Telecom Manholes",
     "applicationAr": "مناهل الكهرباء والاتصالات",
     "specifications": [
       {
         "label": "Size",
         "labelAr": "المقاس",
-        "value": "As per project requirement",
-        "valueAr": "حسب متطلبات المشروع"
+        "value": "Made to order: tell us your size",
+        "valueAr": "تصنيع حسب الطلب: أخبرنا بالمقاس المطلوب"
       },
       {
         "label": "Material / Grade",
@@ -1097,7 +1114,7 @@ export const PRODUCTS: Product[] = [
     "finish": "Pre-Cast Concrete",
     "thickness": "Engineering Standard",
     "availableSizes": [
-      "As per project requirement"
+      "Made to order: tell us your size"
     ],
     "applications": [
       "Electrical & Telecom Manholes"
@@ -1112,7 +1129,8 @@ export const PRODUCTS: Product[] = [
       "precast-pole-foundation",
       "pvc-bell-end",
       "pvc-couplings"
-    ]
+    ],
+    "madeToOrder": true
   },
   {
     "id": "mac-pd-40",
@@ -1126,15 +1144,15 @@ export const PRODUCTS: Product[] = [
     "documentRef": "MAC-TDS-2026",
     "material": "Concrete",
     "grade": "Concrete",
-    "size": "As per project requirement",
+    "size": "Made to order: tell us your size",
     "application": "Street Light Pole",
     "applicationAr": "أعمدة إنارة الشوارع",
     "specifications": [
       {
         "label": "Size",
         "labelAr": "المقاس",
-        "value": "As per project requirement",
-        "valueAr": "حسب متطلبات المشروع"
+        "value": "Made to order: tell us your size",
+        "valueAr": "تصنيع حسب الطلب: أخبرنا بالمقاس المطلوب"
       },
       {
         "label": "Material / Grade",
@@ -1153,7 +1171,7 @@ export const PRODUCTS: Product[] = [
     "finish": "Pre-Cast Concrete",
     "thickness": "Engineering Standard",
     "availableSizes": [
-      "As per project requirement"
+      "Made to order: tell us your size"
     ],
     "applications": [
       "Street Light Pole"
@@ -1168,7 +1186,8 @@ export const PRODUCTS: Product[] = [
       "precast-handholes-accessories",
       "pvc-long-radius-elbow",
       "l-type-anchor-bolt-ss316l-800x120"
-    ]
+    ],
+    "madeToOrder": true
   },
   {
     "id": "mac-pd-19",
@@ -1238,7 +1257,8 @@ export const PRODUCTS: Product[] = [
       "l-type-anchor-bolt-ss316l-850x120",
       "ss316-threaded-rods-nuts-washers",
       "ss316l-threaded-rods-nuts-washers"
-    ]
+    ],
+    "stockSize": "Ø25mm Rod, Length 800mm, Hook 120mm, Thread 120mm"
   },
   {
     "id": "mac-pd-20",
@@ -1308,7 +1328,8 @@ export const PRODUCTS: Product[] = [
       "l-type-anchor-bolt-ss316l-800x120",
       "ss316-threaded-rods-nuts-washers",
       "ss316l-threaded-rods-nuts-washers"
-    ]
+    ],
+    "stockSize": "Ø25mm Rod, Length 850mm, Hook 120mm, Thread 120mm"
   },
   {
     "id": "mac-pd-41",
@@ -1364,7 +1385,8 @@ export const PRODUCTS: Product[] = [
       "pvc-bell-end",
       "pvc-couplings",
       "nylon-rope-rolls"
-    ]
+    ],
+    "stockSize": "2\" / 3\""
   },
   {
     "id": "mac-pd-42",
@@ -1378,15 +1400,15 @@ export const PRODUCTS: Product[] = [
     "documentRef": "MAC-TDS-2026",
     "material": "NEMA TC-2 EPC40, Class 3",
     "grade": "NEMA TC-2 EPC40, Class 3",
-    "size": "As per project requirement",
+    "size": "Made to order: tell us your size",
     "application": "Duct Bank",
     "applicationAr": "مجاري الكابلات",
     "specifications": [
       {
         "label": "Size",
         "labelAr": "المقاس",
-        "value": "As per project requirement",
-        "valueAr": "حسب متطلبات المشروع"
+        "value": "Made to order: tell us your size",
+        "valueAr": "تصنيع حسب الطلب: أخبرنا بالمقاس المطلوب"
       },
       {
         "label": "Material / Grade",
@@ -1405,7 +1427,7 @@ export const PRODUCTS: Product[] = [
     "finish": "Standard PVC",
     "thickness": "Engineering Standard",
     "availableSizes": [
-      "As per project requirement"
+      "Made to order: tell us your size"
     ],
     "applications": [
       "Duct Bank"
@@ -1420,7 +1442,8 @@ export const PRODUCTS: Product[] = [
       "pvc-long-radius-elbow",
       "pvc-couplings",
       "nylon-rope-rolls"
-    ]
+    ],
+    "madeToOrder": true
   },
   {
     "id": "mac-pd-43",
@@ -1434,15 +1457,15 @@ export const PRODUCTS: Product[] = [
     "documentRef": "MAC-TDS-2026",
     "material": "NEMA TC-2 EPC40, Class 3",
     "grade": "NEMA TC-2 EPC40, Class 3",
-    "size": "As per project requirement",
+    "size": "Made to order: tell us your size",
     "application": "Duct Bank",
     "applicationAr": "مجاري الكابلات",
     "specifications": [
       {
         "label": "Size",
         "labelAr": "المقاس",
-        "value": "As per project requirement",
-        "valueAr": "حسب متطلبات المشروع"
+        "value": "Made to order: tell us your size",
+        "valueAr": "تصنيع حسب الطلب: أخبرنا بالمقاس المطلوب"
       },
       {
         "label": "Material / Grade",
@@ -1461,7 +1484,7 @@ export const PRODUCTS: Product[] = [
     "finish": "Standard PVC",
     "thickness": "Engineering Standard",
     "availableSizes": [
-      "As per project requirement"
+      "Made to order: tell us your size"
     ],
     "applications": [
       "Duct Bank"
@@ -1476,7 +1499,8 @@ export const PRODUCTS: Product[] = [
       "pvc-long-radius-elbow",
       "pvc-bell-end",
       "nylon-rope-rolls"
-    ]
+    ],
+    "madeToOrder": true
   },
   {
     "id": "mac-pd-44",
@@ -1490,15 +1514,15 @@ export const PRODUCTS: Product[] = [
     "documentRef": "MAC-TDS-2026",
     "material": "Not specified",
     "grade": "Not specified",
-    "size": "As per project requirement",
+    "size": "Made to order: tell us your size",
     "application": "Duct Bank",
     "applicationAr": "مجاري الكابلات",
     "specifications": [
       {
         "label": "Size",
         "labelAr": "المقاس",
-        "value": "As per project requirement",
-        "valueAr": "حسب متطلبات المشروع"
+        "value": "Made to order: tell us your size",
+        "valueAr": "تصنيع حسب الطلب: أخبرنا بالمقاس المطلوب"
       },
       {
         "label": "Used In",
@@ -1511,7 +1535,7 @@ export const PRODUCTS: Product[] = [
     "finish": "Standard",
     "thickness": "Engineering Standard",
     "availableSizes": [
-      "As per project requirement"
+      "Made to order: tell us your size"
     ],
     "applications": [
       "Duct Bank"
@@ -1526,7 +1550,8 @@ export const PRODUCTS: Product[] = [
       "pvc-long-radius-elbow",
       "pvc-bell-end",
       "pvc-couplings"
-    ]
+    ],
+    "madeToOrder": true
   },
   {
     "id": "mac-pd-04",
@@ -1596,7 +1621,8 @@ export const PRODUCTS: Product[] = [
       "cell-top-bottom-plates-1300mm-50mm",
       "galvanized-angle-frame-standard",
       "ss-l-angle-18mm"
-    ]
+    ],
+    "stockSize": "Top Open Ø600 mm, Base Ø510 mm, Height 250 mm"
   },
   {
     "id": "mac-pd-06",
@@ -1660,7 +1686,9 @@ export const PRODUCTS: Product[] = [
       "cell-top-bottom-plates-1300mm-50mm",
       "epoxy-coated-mud-bucket",
       "ss-l-angle-18mm"
-    ]
+    ],
+    "madeToOrder": true,
+    "stockSize": "Angle 100 mm x 100 mm x 6 mm"
   },
   {
     "id": "mac-pd-24",
@@ -1724,7 +1752,8 @@ export const PRODUCTS: Product[] = [
       "cell-top-bottom-plates-1300mm-50mm",
       "epoxy-coated-mud-bucket",
       "galvanized-angle-frame-standard"
-    ]
+    ],
+    "stockSize": "180 mm x 180 mm x 18 mm THK, Width 100 mm"
   },
   // TODO: replace placeholder image
   {
@@ -1789,7 +1818,9 @@ export const PRODUCTS: Product[] = [
       "directional-name-plates-3m-reflective",
       "safety-bollard-guard-post"
     ],
-    "image": "/placeholder-product.svg"
+    "image": "/placeholder-product.svg",
+    "madeToOrder": true,
+    "stockSize": "Stock lengths 8 ft to 24 ft; Rungs 12 in C-C; Clear width 18 in"
   },
   {
     "id": "mac-pd-45",
@@ -1803,15 +1834,15 @@ export const PRODUCTS: Product[] = [
     "documentRef": "MAC-TDS-2026",
     "material": "HDG / SS / GRP / FRP",
     "grade": "HDG / SS / GRP / FRP",
-    "size": "As per project requirement",
+    "size": "Made to order: tell us your size",
     "application": "Civil, Building / Platforms",
     "applicationAr": "الأعمال المدنية والمباني والمنصات",
     "specifications": [
       {
         "label": "Size",
         "labelAr": "المقاس",
-        "value": "As per project requirement",
-        "valueAr": "حسب متطلبات المشروع"
+        "value": "Made to order: tell us your size",
+        "valueAr": "تصنيع حسب الطلب: أخبرنا بالمقاس المطلوب"
       },
       {
         "label": "Material / Grade",
@@ -1830,7 +1861,7 @@ export const PRODUCTS: Product[] = [
     "finish": "HDG / SS / GRP / FRP",
     "thickness": "Engineering Standard",
     "availableSizes": [
-      "As per project requirement"
+      "Made to order: tell us your size"
     ],
     "applications": [
       "Civil, Building / Platforms"
@@ -1846,7 +1877,8 @@ export const PRODUCTS: Product[] = [
       "ladders-with-safety-cages",
       "frp-ladders-safety-cages",
       "safety-bollard-guard-post"
-    ]
+    ],
+    "madeToOrder": true
   },
   {
     "id": "mac-pd-46",
@@ -1860,15 +1892,15 @@ export const PRODUCTS: Product[] = [
     "documentRef": "MAC-TDS-2026",
     "material": "HDG / SS / GRP / FRP",
     "grade": "HDG / SS / GRP / FRP",
-    "size": "As per project requirement",
+    "size": "Made to order: tell us your size",
     "application": "Civil, Building / Platforms",
     "applicationAr": "الأعمال المدنية والمباني والمنصات",
     "specifications": [
       {
         "label": "Size",
         "labelAr": "المقاس",
-        "value": "As per project requirement",
-        "valueAr": "حسب متطلبات المشروع"
+        "value": "Made to order: tell us your size",
+        "valueAr": "تصنيع حسب الطلب: أخبرنا بالمقاس المطلوب"
       },
       {
         "label": "Material / Grade",
@@ -1887,7 +1919,7 @@ export const PRODUCTS: Product[] = [
     "finish": "HDG / SS / GRP / FRP",
     "thickness": "Engineering Standard",
     "availableSizes": [
-      "As per project requirement"
+      "Made to order: tell us your size"
     ],
     "applications": [
       "Civil, Building / Platforms"
@@ -1902,7 +1934,8 @@ export const PRODUCTS: Product[] = [
       "handrails",
       "frp-ladders-safety-cages",
       "safety-bollard-guard-post"
-    ]
+    ],
+    "madeToOrder": true
   },
   {
     "id": "mac-pd-07",
@@ -1972,7 +2005,9 @@ export const PRODUCTS: Product[] = [
       "cable-pulling-eyelet-ss316-304",
       "hdg-ladder-support",
       "hdg-manhole-ladder"
-    ]
+    ],
+    "madeToOrder": true,
+    "stockSize": "Ø25mm Pipe Bar, Ø20mm Rungs, Height 1000mm, Embedment 400mm"
   },
   {
     "id": "mac-pd-18",
@@ -2036,7 +2071,9 @@ export const PRODUCTS: Product[] = [
       "frp-ladders-safety-cages",
       "marker-post-warning-tape",
       "directional-name-plates-3m-reflective"
-    ]
+    ],
+    "madeToOrder": true,
+    "stockSize": "Ø100mm (4\") Pipe, Total Height 1000mm (MIN)"
   },
   {
     "id": "mac-pd-26",
@@ -2094,7 +2131,8 @@ export const PRODUCTS: Product[] = [
       "stainless-steel-hose-clamps",
       "pe-pipe-casing-spacers",
       "pvc-hdg-pipe-sleeves"
-    ]
+    ],
+    "stockSize": "Clamp 30x3mm Flat Bar, Anchor Bolt 12x200mm L-Shape"
   },
   {
     "id": "mac-pd-47",
@@ -2150,7 +2188,8 @@ export const PRODUCTS: Product[] = [
       "l-type-anchor-bolt-ss316l-800x120",
       "ss316-threaded-rods-nuts-washers",
       "ss316l-threaded-rods-nuts-washers"
-    ]
+    ],
+    "stockSize": "Starting from 16 mm dia"
   },
   {
     "id": "mac-pd-48",
@@ -2200,7 +2239,8 @@ export const PRODUCTS: Product[] = [
       "epdm-rubber-sheet-gs5500",
       "pvc-hdg-pipe-sleeves",
       "pe-pipe-casing-spacers"
-    ]
+    ],
+    "stockSize": "100 mm width"
   },
   {
     "id": "mac-pd-03",
@@ -2260,7 +2300,9 @@ export const PRODUCTS: Product[] = [
     "gallery": [
       "/EPDM%20SHEET/Gemini_Generated_Image_rn7mgzrn7mgzrn7m.png"
     ],
-    "related": []
+    "related": [],
+    "madeToOrder": true,
+    "stockSize": "Thickness 0.8mm–80mm, Roll Width 500mm–2000mm"
   },
   {
     "id": "mac-pd-25",
@@ -2325,7 +2367,9 @@ export const PRODUCTS: Product[] = [
       "stainless-steel-hose-clamps",
       "pe-pipe-casing-spacers",
       "pvc-hdg-pipe-sleeves"
-    ]
+    ],
+    "madeToOrder": true,
+    "stockSize": "Body Width 150 mm, Rubber Wheel 150 mm, Gasket 3 mm"
   },
   {
     "id": "mac-pd-15",
@@ -2389,7 +2433,9 @@ export const PRODUCTS: Product[] = [
       "stainless-steel-hose-clamps",
       "pvc-hdg-pipe-sleeves",
       "porcelain-ceramic-saddle"
-    ]
+    ],
+    "madeToOrder": true,
+    "stockSize": "Casing ID 590mm to 994mm, Pipe Range 100mm to 1200mm"
   },
   {
     "id": "mac-pd-10",
@@ -2453,7 +2499,9 @@ export const PRODUCTS: Product[] = [
       "pe-pipe-casing-spacers",
       "pvc-hdg-pipe-sleeves",
       "porcelain-ceramic-saddle"
-    ]
+    ],
+    "madeToOrder": true,
+    "stockSize": "Band 20mm Width x 2mm Thk, Nominal sizes 1\" to 30\""
   },
   {
     "id": "mac-pd-16",
@@ -2511,7 +2559,9 @@ export const PRODUCTS: Product[] = [
       "stainless-steel-hose-clamps",
       "pe-pipe-casing-spacers",
       "porcelain-ceramic-saddle"
-    ]
+    ],
+    "madeToOrder": true,
+    "stockSize": "Diameters 1\" to 6\", Lengths 200mm up to project specification"
   },
   {
     "id": "mac-pd-12",
@@ -2569,7 +2619,9 @@ export const PRODUCTS: Product[] = [
       "frp-ladders-safety-cages",
       "directional-name-plates-3m-reflective",
       "safety-bollard-guard-post"
-    ]
+    ],
+    "madeToOrder": true,
+    "stockSize": "Standard Post Height & Standard Tape Rolls"
   },
   {
     "id": "mac-pd-49",
@@ -2583,15 +2635,15 @@ export const PRODUCTS: Product[] = [
     "documentRef": "MAC-TDS-2026",
     "material": "SS / HDG",
     "grade": "SS / HDG",
-    "size": "As per project requirement",
+    "size": "Made to order: tell us your size",
     "application": "Buildings & Structures",
     "applicationAr": "المباني والمنشآت",
     "specifications": [
       {
         "label": "Size",
         "labelAr": "المقاس",
-        "value": "As per project requirement",
-        "valueAr": "حسب متطلبات المشروع"
+        "value": "Made to order: tell us your size",
+        "valueAr": "تصنيع حسب الطلب: أخبرنا بالمقاس المطلوب"
       },
       {
         "label": "Material / Grade",
@@ -2610,7 +2662,7 @@ export const PRODUCTS: Product[] = [
     "finish": "SS / Hot-Dip Galvanized",
     "thickness": "Engineering Standard",
     "availableSizes": [
-      "As per project requirement"
+      "Made to order: tell us your size"
     ],
     "applications": [
       "Buildings & Structures"
@@ -2625,7 +2677,8 @@ export const PRODUCTS: Product[] = [
       "stainless-steel-hose-clamps",
       "u-clamp-anchor-bolts-gate-valve",
       "pvc-hdg-pipe-sleeves"
-    ]
+    ],
+    "madeToOrder": true
   },
   {
     "id": "mac-pd-50",
@@ -2639,15 +2692,15 @@ export const PRODUCTS: Product[] = [
     "documentRef": "MAC-TDS-2026",
     "material": "Cast iron",
     "grade": "Cast iron",
-    "size": "As per project requirement",
+    "size": "Made to order: tell us your size",
     "application": "All Utilities",
     "applicationAr": "جميع المرافق",
     "specifications": [
       {
         "label": "Size",
         "labelAr": "المقاس",
-        "value": "As per project requirement",
-        "valueAr": "حسب متطلبات المشروع"
+        "value": "Made to order: tell us your size",
+        "valueAr": "تصنيع حسب الطلب: أخبرنا بالمقاس المطلوب"
       },
       {
         "label": "Material / Grade",
@@ -2666,7 +2719,7 @@ export const PRODUCTS: Product[] = [
     "finish": "Cast Iron",
     "thickness": "Engineering Standard",
     "availableSizes": [
-      "As per project requirement"
+      "Made to order: tell us your size"
     ],
     "applications": [
       "All Utilities"
@@ -2681,7 +2734,8 @@ export const PRODUCTS: Product[] = [
       "lifting-key-key-hole-frame",
       "hdg-manhole-ladder",
       "stainless-steel-grab-bars"
-    ]
+    ],
+    "madeToOrder": true
   },
   {
     "id": "mac-pd-51",
@@ -2695,15 +2749,15 @@ export const PRODUCTS: Product[] = [
     "documentRef": "MAC-TDS-2026",
     "material": "SS / HDG",
     "grade": "SS / HDG",
-    "size": "As per project requirement",
+    "size": "Made to order: tell us your size",
     "application": "All Utilities",
     "applicationAr": "جميع المرافق",
     "specifications": [
       {
         "label": "Size",
         "labelAr": "المقاس",
-        "value": "As per project requirement",
-        "valueAr": "حسب متطلبات المشروع"
+        "value": "Made to order: tell us your size",
+        "valueAr": "تصنيع حسب الطلب: أخبرنا بالمقاس المطلوب"
       },
       {
         "label": "Material / Grade",
@@ -2722,7 +2776,7 @@ export const PRODUCTS: Product[] = [
     "finish": "SS / Hot-Dip Galvanized",
     "thickness": "Engineering Standard",
     "availableSizes": [
-      "As per project requirement"
+      "Made to order: tell us your size"
     ],
     "applications": [
       "All Utilities"
@@ -2737,7 +2791,8 @@ export const PRODUCTS: Product[] = [
       "sump-pit-gratings",
       "ss-scuppers",
       "sump-pit-frame-standard"
-    ]
+    ],
+    "madeToOrder": true
   },
   {
     "id": "mac-pd-52",
@@ -2751,15 +2806,15 @@ export const PRODUCTS: Product[] = [
     "documentRef": "MAC-TDS-2026",
     "material": "SS",
     "grade": "SS",
-    "size": "As per project requirement",
+    "size": "Made to order: tell us your size",
     "application": "All Utilities",
     "applicationAr": "جميع المرافق",
     "specifications": [
       {
         "label": "Size",
         "labelAr": "المقاس",
-        "value": "As per project requirement",
-        "valueAr": "حسب متطلبات المشروع"
+        "value": "Made to order: tell us your size",
+        "valueAr": "تصنيع حسب الطلب: أخبرنا بالمقاس المطلوب"
       },
       {
         "label": "Material / Grade",
@@ -2778,7 +2833,7 @@ export const PRODUCTS: Product[] = [
     "finish": "Stainless Steel",
     "thickness": "Engineering Standard",
     "availableSizes": [
-      "As per project requirement"
+      "Made to order: tell us your size"
     ],
     "applications": [
       "All Utilities"
@@ -2793,7 +2848,8 @@ export const PRODUCTS: Product[] = [
       "basket-screen",
       "sump-pit-gratings",
       "ss-l-angle-18mm"
-    ]
+    ],
+    "madeToOrder": true
   },
   {
     "id": "mac-pd-30",
@@ -2857,7 +2913,8 @@ export const PRODUCTS: Product[] = [
       "cell-top-bottom-plates-1300mm-50mm",
       "epoxy-coated-mud-bucket",
       "galvanized-angle-frame-standard"
-    ]
+    ],
+    "stockSize": "78 x 53 x 3mm Angle, CO 500x500 mm, Outer Base 595x595 mm"
   },
   {
     "id": "mac-pd-33",
@@ -2921,7 +2978,8 @@ export const PRODUCTS: Product[] = [
       "cell-top-bottom-plates-1300mm-50mm",
       "epoxy-coated-mud-bucket",
       "galvanized-angle-frame-standard"
-    ]
+    ],
+    "stockSize": "MS Pressed Angle 75 mm x 53 mm x 3mm, CO 500x500 mm"
   },
   {
     "id": "mac-pd-02",
@@ -2991,7 +3049,8 @@ export const PRODUCTS: Product[] = [
       "epoxy-coated-mud-bucket",
       "galvanized-angle-frame-standard",
       "ss-l-angle-18mm"
-    ]
+    ],
+    "stockSize": "Pile Ø1500 mm, Plate Ø1300 mm, Thickness 50 mm"
   },
   {
     "id": "mac-pd-11",
@@ -3055,7 +3114,8 @@ export const PRODUCTS: Product[] = [
       "cable-pulling-eyelet-ss316-304",
       "stainless-steel-grab-bars",
       "hdg-ladder-support"
-    ]
+    ],
+    "stockSize": "Frame 100 x 66 x 72 mm, Key Handle 100mm, Stem 100mm, Rod Ø16mm"
   },
   {
     "id": "mac-pd-21",
@@ -3119,7 +3179,8 @@ export const PRODUCTS: Product[] = [
       "l-type-anchor-bolt-ss316l-800x120",
       "l-type-anchor-bolt-ss316l-850x120",
       "ss316l-threaded-rods-nuts-washers"
-    ]
+    ],
+    "stockSize": "Diameter M6 to M36, Lengths 1m, 2m, 3m"
   },
   {
     "id": "mac-pd-22",
@@ -3183,7 +3244,8 @@ export const PRODUCTS: Product[] = [
       "l-type-anchor-bolt-ss316l-800x120",
       "l-type-anchor-bolt-ss316l-850x120",
       "ss316-threaded-rods-nuts-washers"
-    ]
+    ],
+    "stockSize": "Diameter M6 to M36, Lengths 1m, 2m, 3m"
   }
 ];
 

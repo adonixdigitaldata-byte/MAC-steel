@@ -7,6 +7,7 @@ import {
   saveStoredCart,
   addToCart as helperAddToCart,
   updateCartQuantity as helperUpdateQuantity,
+  updateCartItemSpec as helperUpdateSpec,
   removeFromCart as helperRemoveFromCart,
   clearCart as helperClearCart,
   getSessionRFQReference,
@@ -17,12 +18,13 @@ interface CartContextType {
   totalCount: number;
   totalQuantity: number;
   rfqReference: string;
-  lastAddedProduct: { product: Product; quantity: number } | null;
+  lastAddedProduct: { product: Product; quantity: number; spec?: string } | null;
   miniCartOpen: boolean;
   pulseTrigger: boolean;
-  addItem: (product: Product, quantity?: number, openDrawer?: boolean) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
-  removeItem: (productId: string) => void;
+  addItem: (product: Product, quantity?: number, openDrawer?: boolean, spec?: string) => void;
+  updateQuantity: (productId: string, quantity: number, spec?: string) => void;
+  updateSpec: (productId: string, oldSpec: string | undefined, newSpec: string) => void;
+  removeItem: (productId: string, spec?: string) => void;
   clearAll: () => void;
   openMiniCart: () => void;
   closeMiniCart: () => void;
@@ -33,16 +35,14 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [rfqReference, setRfqReference] = useState<string>("RFQ-2026-0001");
-  const [lastAddedProduct, setLastAddedProduct] = useState<{ product: Product; quantity: number } | null>(null);
+  const [lastAddedProduct, setLastAddedProduct] = useState<{ product: Product; quantity: number; spec?: string } | null>(null);
   const [miniCartOpen, setMiniCartOpen] = useState(false);
   const [pulseTrigger, setPulseTrigger] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
 
-  // Load from localStorage on mount
   useEffect(() => {
     setIsMounted(true);
-    const stored = getStoredCart();
-    setItems(stored);
+    setItems(getStoredCart());
     setRfqReference(getSessionRFQReference());
 
     const syncStorage = () => {
@@ -59,13 +59,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const addItem = useCallback(
-    (product: Product, quantity = 1, openDrawer = false) => {
+    (product: Product, quantity = 1, openDrawer = false, spec?: string) => {
       setItems((prev) => {
-        const next = helperAddToCart(prev, product, quantity);
+        const next = helperAddToCart(prev, product, quantity, spec);
         saveStoredCart(next);
         return next;
       });
-      setLastAddedProduct({ product, quantity });
+      setLastAddedProduct({ product, quantity, spec });
       triggerBadgePulse();
       if (openDrawer) {
         setMiniCartOpen(true);
@@ -75,9 +75,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   );
 
   const updateQuantity = useCallback(
-    (productId: string, quantity: number) => {
+    (productId: string, quantity: number, spec?: string) => {
       setItems((prev) => {
-        const next = helperUpdateQuantity(prev, productId, quantity);
+        const next = helperUpdateQuantity(prev, productId, quantity, spec);
         saveStoredCart(next);
         return next;
       });
@@ -86,10 +86,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     [triggerBadgePulse]
   );
 
-  const removeItem = useCallback(
-    (productId: string) => {
+  const updateSpec = useCallback(
+    (productId: string, oldSpec: string | undefined, newSpec: string) => {
       setItems((prev) => {
-        const next = helperRemoveFromCart(prev, productId);
+        const next = helperUpdateSpec(prev, productId, oldSpec, newSpec);
+        saveStoredCart(next);
+        return next;
+      });
+    },
+    []
+  );
+
+  const removeItem = useCallback(
+    (productId: string, spec?: string) => {
+      setItems((prev) => {
+        const next = helperRemoveFromCart(prev, productId, spec);
         saveStoredCart(next);
         return next;
       });
@@ -122,6 +133,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         pulseTrigger,
         addItem,
         updateQuantity,
+        updateSpec,
         removeItem,
         clearAll,
         openMiniCart,
@@ -135,7 +147,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
 export function useCart() {
   const context = useContext(CartContext);
-  if (!context) {
+  if (context === undefined) {
     throw new Error("useCart must be used within a CartProvider");
   }
   return context;

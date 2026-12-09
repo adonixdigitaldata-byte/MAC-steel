@@ -20,6 +20,9 @@ export interface Product {
   documentRef?: string;
   productCode?: string;
   size?: string;
+  stockSize?: string;
+  stockSizeAr?: string;
+  madeToOrder?: boolean;
   material?: string;
   grade?: string;
   finish?: string;
@@ -41,6 +44,7 @@ export interface Product {
 export interface CartItem {
   product: Product;
   quantity: number;
+  spec?: string;
 }
 
 export interface OrderCustomerDetails {
