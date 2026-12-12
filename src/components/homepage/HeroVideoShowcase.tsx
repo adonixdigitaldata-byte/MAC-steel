@@ -93,7 +93,7 @@ export default function HeroVideoShowcase({ locale }: HeroVideoShowcaseProps) {
           className="w-full h-full object-cover object-center"
           poster="/hero-factory-1.jpg"
         >
-          <source src="https://res.cloudinary.com/mviclxl1/video/upload/c_limit,w_1920/q_auto/f_auto/v1796987376/Untitled_design_12.mp4" />
+          <source src="https://res.cloudinary.com/mviclxl1/video/upload/c_limit,w_1920/q_auto/f_auto/v1797058422/maaac.mp4" />
           Your browser does not support the video tag.
         </video>
 
