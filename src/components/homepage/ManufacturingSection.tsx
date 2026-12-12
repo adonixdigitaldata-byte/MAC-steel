@@ -6,6 +6,7 @@ import { Canvas } from "@react-three/fiber";
 import { EffectComposer, Bloom, Vignette, BrightnessContrast } from "@react-three/postprocessing";
 import * as THREE from "three";
 import { Locale } from "@/config/locales";
+import { useCart } from "@/components/cart";
 import { ACT_COUNT } from "@/components/3d/ManufacturingScene";
 
 /* -----------------------------------------------------------------------
@@ -122,6 +123,7 @@ function MfgCanvas({
 
 export default function ManufacturingSection({ locale }: ManufacturingSectionProps) {
   const isRtl = locale === "ar";
+  const { miniCartOpen } = useCart();
 
   const wrapRef     = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
@@ -225,7 +227,7 @@ export default function ManufacturingSection({ locale }: ManufacturingSectionPro
               progressRef={progressRef}
               isMobile={isMobile}
               reducedMotion={reducedMotion}
-              isVisible={isVisible}
+              isVisible={isVisible && !miniCartOpen}
             />
           )}
         </div>

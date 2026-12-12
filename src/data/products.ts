@@ -1755,7 +1755,6 @@ export const PRODUCTS: Product[] = [
     ],
     "stockSize": "180 mm x 180 mm x 18 mm THK, Width 100 mm"
   },
-  // TODO: replace placeholder image
   {
     "id": "mac-pd-05",
     "slug": "frp-ladders-safety-cages",
@@ -1811,14 +1810,16 @@ export const PRODUCTS: Product[] = [
     "shortDescription": "Corrosion-resistant, non-conductive pultruded fiberglass ladders and OSHA-compliant safety cage systems.",
     "shortDescriptionAr": "سلالم وأقفاص سلامة مقاومة للتآكل وغير موصلة للكهرباء مطابقة لمعايير OSHA السلامة والصحة المهنية.",
     "gallery": [
-      "/placeholder-product.svg"
+      "/frp-ladders-safety-cages/frp-ladder-1.jpg",
+      "/frp-ladders-safety-cages/frp-ladder-2.jpg",
+      "/frp-ladders-safety-cages/frp-ladder-3.jpg"
     ],
     "related": [
       "marker-post-warning-tape",
       "directional-name-plates-3m-reflective",
       "safety-bollard-guard-post"
     ],
-    "image": "/placeholder-product.svg",
+    "image": "/frp-ladders-safety-cages/frp-ladder-1.jpg",
     "madeToOrder": true,
     "stockSize": "Stock lengths 8 ft to 24 ft; Rungs 12 in C-C; Clear width 18 in"
   },

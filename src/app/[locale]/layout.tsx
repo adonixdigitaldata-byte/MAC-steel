@@ -1,12 +1,12 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isValidLocale, Locale, SUPPORTED_LOCALES } from "@/config/locales";
-import { SITE_CONFIG } from "@/data/config";
+import { CONTACT_IS_PLACEHOLDER, SITE_CONFIG } from "@/data/config";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/motion";
 import { CartProvider } from "@/components/cart";
-import MiniCartDrawer from "@/components/cart/MiniCartDrawer";
+import MiniCartDrawerLoader from "@/components/cart/MiniCartDrawerLoader";
 import MobileBottomNav from "@/components/layout/MobileBottomNav";
 
 export function generateStaticParams() {
@@ -110,7 +110,12 @@ export default async function LocaleLayout({
     logo: "https://metalloarabia.com/faveicon.svg",
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: SITE_CONFIG.contactPhone,
+      ...(!CONTACT_IS_PLACEHOLDER
+        ? {
+            telephone: SITE_CONFIG.contactPhone,
+            email: SITE_CONFIG.contactEmail,
+          }
+        : {}),
       contactType: "technical specifier desk",
       areaServed: "SA",
       availableLanguage: ["English", "Arabic"],
@@ -136,7 +141,7 @@ export default async function LocaleLayout({
           <Header locale={locale as Locale} />
           <div className="flex-1">{children}</div>
           <Footer locale={locale as Locale} />
-          <MiniCartDrawer locale={locale as Locale} />
+          <MiniCartDrawerLoader locale={locale as Locale} />
           <MobileBottomNav locale={locale as Locale} />
         </CartProvider>
       </MotionProvider>

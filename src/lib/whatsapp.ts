@@ -9,7 +9,7 @@ export function buildWhatsAppUrl(
   items: CartItem[],
   customer: OrderCustomerDetails
 ): string {
-  const cleanPhone = SITE_CONFIG.whatsappNumber.replace(/[^0-9+]/g, "");
+  const cleanPhone = SITE_CONFIG.whatsappNumber.replace(/[^0-9]/g, "");
 
   let message = `ORDER REQUEST\n\n`;
   message += `Customer:\n${customer.name}\n\n`;

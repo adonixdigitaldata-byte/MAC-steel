@@ -129,7 +129,7 @@ export default function HeroSection({ locale }: HeroSectionProps) {
         <div className="relative z-10 h-full flex flex-col justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-[72px] sm:pt-24 pb-4 sm:pb-6 pointer-events-none box-border">
 
           {/* Upper Section: Narrative Copy & CTAs */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8 w-full min-h-0 pt-0">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8 w-full min-h-0 pt-0 md:pt-10 lg:pt-14">
             
             {/* Hero Text Content (Strictly top half on mobile, 46% width on desktop) */}
             <div

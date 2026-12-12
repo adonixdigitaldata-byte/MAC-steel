@@ -12,6 +12,7 @@ import {
 } from "@react-three/postprocessing";
 import * as THREE from "three";
 import AssemblyHeroScene, { getHeroTune } from "./AssemblyHeroScene";
+import { useCart } from "@/components/cart";
 
 interface HeroCanvasProps {
   progressRef: React.MutableRefObject<number>;
@@ -91,6 +92,7 @@ function BracketAssemblyFallbackSvg() {
 }
 
 export default function HeroCanvas({ progressRef }: HeroCanvasProps) {
+  const { miniCartOpen } = useCart();
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
@@ -149,7 +151,7 @@ export default function HeroCanvas({ progressRef }: HeroCanvasProps) {
   return (
     <div ref={containerRef} className="absolute inset-0 select-none pointer-events-none">
       <Canvas
-        frameloop={isVisible ? "always" : "never"}
+        frameloop={isVisible && !miniCartOpen ? "always" : "never"}
         dpr={lowPerf ? 1 : [1, isMobile ? 1.25 : 2]}
         camera={{
           position: [0.4, 1.5, isMobile ? 4.2 : 3.2],

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
+import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from "react";
 import { CartItem, Product } from "@/types";
 import {
   getStoredCart,
@@ -121,25 +121,43 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const totalCount = isMounted ? items.length : 0;
   const totalQuantity = isMounted ? items.reduce((acc, curr) => acc + curr.quantity, 0) : 0;
 
+  const value = useMemo<CartContextType>(
+    () => ({
+      items,
+      totalCount,
+      totalQuantity,
+      rfqReference,
+      lastAddedProduct,
+      miniCartOpen,
+      pulseTrigger,
+      addItem,
+      updateQuantity,
+      updateSpec,
+      removeItem,
+      clearAll,
+      openMiniCart,
+      closeMiniCart,
+    }),
+    [
+      items,
+      totalCount,
+      totalQuantity,
+      rfqReference,
+      lastAddedProduct,
+      miniCartOpen,
+      pulseTrigger,
+      addItem,
+      updateQuantity,
+      updateSpec,
+      removeItem,
+      clearAll,
+      openMiniCart,
+      closeMiniCart,
+    ]
+  );
+
   return (
-    <CartContext.Provider
-      value={{
-        items,
-        totalCount,
-        totalQuantity,
-        rfqReference,
-        lastAddedProduct,
-        miniCartOpen,
-        pulseTrigger,
-        addItem,
-        updateQuantity,
-        updateSpec,
-        removeItem,
-        clearAll,
-        openMiniCart,
-        closeMiniCart,
-      }}
-    >
+    <CartContext.Provider value={value}>
       {children}
     </CartContext.Provider>
   );
