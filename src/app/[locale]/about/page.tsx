@@ -14,6 +14,7 @@ import { DisplayM, BodyText } from "@/components/ui/Typography";
 
 // Motion Library
 import { FadeReveal, StaggerGroup, TechnicalDivider } from "@/components/motion";
+import ProjectsMapLoader from "@/components/about/ProjectsMapLoader";
 
 export default async function AboutPage({
   params,
@@ -189,6 +190,14 @@ export default async function AboutPage({
           </StaggerGroup>
         </Container>
       </Section>
+
+      {/* Technical Transition Divider */}
+      <TechnicalDivider world="bone" label="OUR REACH // GCC" documentId="DOC-MGF-PRJ-2026" />
+
+      {/* 02B. GCC PROJECTS MAP */}
+      <div id="projects" className="scroll-mt-24">
+        <ProjectsMapLoader locale={locale as Locale} />
+      </div>
 
       {/* Technical Transition Divider */}
       <TechnicalDivider world="bone" label="CAPABILITIES MATRIX" documentId="DOC-MGF-CAP-2026" />

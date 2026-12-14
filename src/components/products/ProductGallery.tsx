@@ -225,6 +225,9 @@ export default function ProductGallery({
           {/* Center Zoom Viewport */}
           <div
             onClick={() => setIsZoomed(!isZoomed)}
+            data-lenis-prevent
+            data-lenis-prevent-wheel
+            data-lenis-prevent-touch
             className="relative flex-1 my-4 flex items-center justify-center overflow-auto cursor-zoom-in"
           >
             <div

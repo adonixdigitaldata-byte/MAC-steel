@@ -14,6 +14,7 @@ import ApplicationsSection from "@/components/homepage/ApplicationsSection";
 import ProductsSection from "@/components/homepage/ProductsSection";
 import FinalCtaSection from "@/components/homepage/FinalCtaSection";
 import LaserDivider from "@/components/motion/LaserDivider";
+import ProjectsMapLoader from "@/components/about/ProjectsMapLoader";
 
 export default async function HomePage({
   params,
@@ -55,6 +56,17 @@ export default async function HomePage({
       <CompanySection locale={locale as Locale} />
 
       <LaserDivider world="bone" />
+
+      {/* 04B. GCC PROJECTS MAP (COMPACT, LAZY ON NEAR-VIEWPORT) */}
+      <div id="reach" className="scroll-mt-24">
+        <ProjectsMapLoader
+          locale={locale as Locale}
+          variant="compact"
+          deferUntilNearViewport
+        />
+      </div>
+
+      <LaserDivider world="carbon" />
 
       {/* 05. APPLICATIONS / SECTOR USAGE PREVIEW */}
       <ApplicationsSection locale={locale as Locale} />

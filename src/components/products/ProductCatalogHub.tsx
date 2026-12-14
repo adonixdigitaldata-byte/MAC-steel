@@ -554,7 +554,12 @@ export default function ProductCatalogHub({
             className="fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity"
           />
 
-          <div className="relative w-full max-h-[85vh] overflow-y-auto bg-world-bone text-carbon border-t border-bone-border shadow-2xl z-10 p-6 space-y-6 font-tech rounded-t-2xl pb-safe animate-slideInRight">
+          <div
+            data-lenis-prevent
+            data-lenis-prevent-wheel
+            data-lenis-prevent-touch
+            className="relative w-full max-h-[85vh] overflow-y-auto bg-world-bone text-carbon border-t border-bone-border shadow-2xl z-10 p-6 space-y-6 font-tech rounded-t-2xl pb-safe animate-slideInRight"
+          >
             {/* iOS Drag Handle */}
             <div className="pt-1 pb-2 flex justify-center items-center cursor-grab active:cursor-grabbing">
               <div className="w-12 h-1.5 rounded-full bg-bone-border" />

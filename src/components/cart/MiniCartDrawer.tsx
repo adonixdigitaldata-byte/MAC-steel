@@ -207,7 +207,12 @@ export default function MiniCartDrawer({ locale }: MiniCartDrawerProps) {
         )}
 
         {/* ITEMS SCROLL AREA */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-4">
+        <div
+          data-lenis-prevent
+          data-lenis-prevent-wheel
+          data-lenis-prevent-touch
+          className="flex-1 overflow-y-auto p-6 space-y-4"
+        >
           {items.length === 0 ? (
             <div className="py-16 text-center space-y-3">
               <div className="w-10 h-10 mx-auto border border-carbon-border flex items-center justify-center text-accent-metal">

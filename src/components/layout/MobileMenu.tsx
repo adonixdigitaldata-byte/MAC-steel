@@ -59,6 +59,9 @@ export default function MobileMenu({
       role="dialog"
       aria-modal="true"
       aria-label={isRtl ? "قائمة التنقل الرئيسية" : "Main Navigation Menu"}
+      data-lenis-prevent
+      data-lenis-prevent-wheel
+      data-lenis-prevent-touch
       className="fixed inset-0 z-50 bg-[#122A27]/95 backdrop-blur-xl text-bone flex flex-col justify-between p-6 sm:p-10 md:hidden overflow-y-auto border-s border-carbon-border animate-fadeIn"
     >
       {/* Header technical strip */}
