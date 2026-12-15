@@ -5,6 +5,7 @@ import { sanitizeSpec } from "@/lib/rfq-spec";
 const CART_STORAGE_KEY = "mac_rfq_cart_v1";
 const RFQ_SESSION_KEY = "mac_rfq_session_ref";
 const CUSTOMER_INFO_KEY = "mac_rfq_customer_info";
+export const LAST_RFQ_SNAPSHOT_KEY = "mac-last-rfq";
 
 export interface ProjectInformation {
   fullName: string;
@@ -16,35 +17,120 @@ export interface ProjectInformation {
   additionalNotes?: string;
 }
 
-export function getStoredCart(): CartItem[] {
-  if (typeof window === "undefined") return [];
+export const DEFAULT_PROJECT_INFO: ProjectInformation = {
+  fullName: "",
+  companyName: "",
+  phone: "",
+  email: "",
+  projectLocation: "Jeddah / KSA",
+  projectName: "",
+  additionalNotes: "",
+};
+
+export interface StoredCartState {
+  items: CartItem[];
+  dispatchedAt?: number;
+}
+
+export interface LastRfqSnapshot {
+  items: CartItem[];
+  customerInfo: ProjectInformation;
+  dispatchedAt?: number;
+  rfqReference: string;
+  savedAt: number;
+}
+
+function sanitizePlainText(raw: unknown, maxLen = 300): string {
+  if (typeof raw !== "string") return "";
+  return raw
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F<>]/g, "")
+    .slice(0, maxLen);
+}
+
+function normalizeCartItems(rawItems: unknown[]): CartItem[] {
+  return rawItems
+    .filter(
+      (item): item is CartItem =>
+        Boolean(item) &&
+        typeof item === "object" &&
+        Boolean((item as CartItem).product) &&
+        Boolean((item as CartItem).product.id) &&
+        typeof (item as CartItem).quantity === "number"
+    )
+    .map((item) => ({
+      product: item.product,
+      quantity: Math.max(1, item.quantity),
+      ...(typeof item.spec === "string" && sanitizeSpec(item.spec) ? { spec: sanitizeSpec(item.spec) } : {}),
+    }));
+}
+
+function normalizeProjectInfo(raw: unknown): ProjectInformation {
+  const obj = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  return {
+    fullName: sanitizePlainText(obj.fullName, 160),
+    companyName: sanitizePlainText(obj.companyName, 160),
+    phone: sanitizePlainText(obj.phone, 60),
+    email: sanitizePlainText(obj.email, 160),
+    projectLocation: sanitizePlainText(obj.projectLocation, 160) || DEFAULT_PROJECT_INFO.projectLocation,
+    projectName: sanitizePlainText(obj.projectName, 160),
+    additionalNotes: sanitizePlainText(obj.additionalNotes, 500),
+  };
+}
+
+export function getStoredCartState(): StoredCartState {
+  if (typeof window === "undefined") return { items: [] };
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY);
     if (!raw || raw.trim() === "" || raw === "undefined" || raw === "null") {
-      return [];
+      return { items: [] };
     }
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    // Backward-compatible: old saved carts without `spec` load cleanly
-    return parsed
-      .filter((item) => item && item.product && item.product.id && typeof item.quantity === "number")
-      .map((item) => ({
-        product: item.product,
-        quantity: Math.max(1, item.quantity),
-        ...(typeof item.spec === "string" && sanitizeSpec(item.spec) ? { spec: sanitizeSpec(item.spec) } : {}),
-      }));
+    if (Array.isArray(parsed)) {
+      // Backward-compatible: old saved carts stored as a raw array without dispatchedAt
+      return { items: normalizeCartItems(parsed) };
+    }
+    if (parsed && typeof parsed === "object" && Array.isArray(parsed.items)) {
+      const dispatchedAt =
+        typeof parsed.dispatchedAt === "number" && Number.isFinite(parsed.dispatchedAt) && parsed.dispatchedAt > 0
+          ? parsed.dispatchedAt
+          : undefined;
+      return {
+        items: normalizeCartItems(parsed.items),
+        ...(dispatchedAt ? { dispatchedAt } : {}),
+      };
+    }
+    return { items: [] };
   } catch {
-    return [];
+    return { items: [] };
   }
 }
 
-export function saveStoredCart(cart: CartItem[]): void {
+export function saveStoredCartState(cart: CartItem[], dispatchedAt?: number): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-  } catch (e) {
-    console.error("Failed to save RFQ cart to localStorage", e);
+    const validDispatchedAt =
+      typeof dispatchedAt === "number" && Number.isFinite(dispatchedAt) && dispatchedAt > 0
+        ? dispatchedAt
+        : undefined;
+    localStorage.setItem(
+      CART_STORAGE_KEY,
+      JSON.stringify({
+        items: cart,
+        ...(validDispatchedAt ? { dispatchedAt: validDispatchedAt } : {}),
+      })
+    );
+  } catch {
+    // Ignore storage quota errors without logging sensitive fields
   }
+}
+
+export function getStoredCart(): CartItem[] {
+  return getStoredCartState().items;
+}
+
+export function saveStoredCart(cart: CartItem[]): void {
+  const { dispatchedAt } = getStoredCartState();
+  saveStoredCartState(cart, dispatchedAt);
 }
 
 export function getStoredCustomerInfo(): ProjectInformation | null {
@@ -54,7 +140,7 @@ export function getStoredCustomerInfo(): ProjectInformation | null {
     if (!raw || raw.trim() === "" || raw === "undefined" || raw === "null") {
       return null;
     }
-    return JSON.parse(raw);
+    return normalizeProjectInfo(JSON.parse(raw));
   } catch {
     return null;
   }
@@ -63,9 +149,71 @@ export function getStoredCustomerInfo(): ProjectInformation | null {
 export function saveStoredCustomerInfo(info: ProjectInformation): void {
   if (typeof window === "undefined") return;
   try {
-    localStorage.setItem(CUSTOMER_INFO_KEY, JSON.stringify(info));
-  } catch (e) {
-    console.error("Failed to save customer info to localStorage", e);
+    localStorage.setItem(CUSTOMER_INFO_KEY, JSON.stringify(normalizeProjectInfo(info)));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function clearStoredCustomerInfo(): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.removeItem(CUSTOMER_INFO_KEY);
+  } catch {
+    // Ignore
+  }
+}
+
+export function saveLastRfqSnapshot(snapshot: LastRfqSnapshot): void {
+  if (typeof window === "undefined") return;
+  try {
+    const sanitized: LastRfqSnapshot = {
+      items: normalizeCartItems(snapshot.items),
+      customerInfo: normalizeProjectInfo(snapshot.customerInfo),
+      ...(typeof snapshot.dispatchedAt === "number" && snapshot.dispatchedAt > 0
+        ? { dispatchedAt: snapshot.dispatchedAt }
+        : {}),
+      rfqReference: sanitizePlainText(snapshot.rfqReference, 40) || "RFQ-2026-0001",
+      savedAt: snapshot.savedAt,
+    };
+    localStorage.setItem(LAST_RFQ_SNAPSHOT_KEY, JSON.stringify(sanitized));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function getLastRfqSnapshot(): LastRfqSnapshot | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(LAST_RFQ_SNAPSHOT_KEY);
+    if (!raw || raw.trim() === "" || raw === "undefined" || raw === "null") {
+      return null;
+    }
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.items)) return null;
+    const savedAt = typeof parsed.savedAt === "number" ? parsed.savedAt : 0;
+    const dispatchedAt =
+      typeof parsed.dispatchedAt === "number" && Number.isFinite(parsed.dispatchedAt) && parsed.dispatchedAt > 0
+        ? parsed.dispatchedAt
+        : undefined;
+    return {
+      items: normalizeCartItems(parsed.items),
+      customerInfo: normalizeProjectInfo(parsed.customerInfo),
+      ...(dispatchedAt ? { dispatchedAt } : {}),
+      rfqReference: sanitizePlainText(parsed.rfqReference, 40) || "RFQ-2026-0001",
+      savedAt,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function clearLastRfqSnapshot(): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.removeItem(LAST_RFQ_SNAPSHOT_KEY);
+  } catch {
+    // Ignore
   }
 }
 

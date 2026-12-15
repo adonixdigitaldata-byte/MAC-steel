@@ -31,17 +31,9 @@ export function buildWhatsAppUrl(
 }
 
 /**
- * Dispatches WhatsApp URL reliably:
- * - iOS / Android -> window.location.href
- * - Desktop -> window.open(url, '_blank', 'noopener,noreferrer')
+ * Dispatches WhatsApp URL in a new tab synchronously without navigating away.
  */
 export function openWhatsApp(url: string): void {
   if (typeof window === "undefined") return;
-
-  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
-  if (isMobile) {
-    window.location.href = url;
-  } else {
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
+  window.open(url, "_blank", "noopener,noreferrer");
 }

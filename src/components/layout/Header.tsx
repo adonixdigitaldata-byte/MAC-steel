@@ -21,7 +21,7 @@ export default function Header({ locale }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Cart Context for Live Badge & Pulse
-  const { totalQuantity, pulseTrigger, openMiniCart } = useCart();
+  const { totalQuantity, dispatchedAt, pulseTrigger, openMiniCart } = useCart();
 
   const targetLocale: Locale = locale === "en" ? "ar" : "en";
   const targetPath = pathname.replace(`/${locale}`, `/${targetLocale}`);
@@ -146,6 +146,15 @@ export default function Header({ locale }: HeaderProps) {
               >
                 [{String(totalQuantity).padStart(2, "0")}]
               </span>
+              {dispatchedAt && totalQuantity > 0 && (
+                <span
+                  aria-label={isRtl ? "تم الإرسال عبر واتساب" : "Dispatched via WhatsApp"}
+                  data-testid="header-rfq-dispatched-check"
+                  className="text-[#C8A94A] font-bold text-xs leading-none"
+                >
+                  ✓
+                </span>
+              )}
               <span className="hidden sm:inline-block transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 text-[#F3EFE2]">
                 <IconArrow locale={locale} size={12} />
               </span>

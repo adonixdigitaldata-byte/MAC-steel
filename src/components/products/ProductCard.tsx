@@ -42,9 +42,11 @@ export default function ProductCard({
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    addItem(product, 1, false);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 2000);
+    const addedNow = addItem(product, 1, false);
+    if (addedNow) {
+      setAdded(true);
+      setTimeout(() => setAdded(false), 2000);
+    }
   };
 
   return (

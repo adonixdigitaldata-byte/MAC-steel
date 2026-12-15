@@ -10,7 +10,6 @@ import {
   generateWhatsAppRFQUrl,
   generateRFQPlainText,
   ProjectInformation,
-  getStoredCustomerInfo,
   saveStoredCustomerInfo,
 } from "@/lib/cart";
 import { openWhatsApp } from "@/lib/whatsapp";
@@ -38,44 +37,36 @@ export default function CartPage() {
 
   const {
     items,
+    dispatchedAt,
+    customerInfo: formData,
     totalCount,
     totalQuantity,
     rfqReference,
     updateQuantity,
     updateSpec,
     removeItem,
+    updateCustomerField,
+    markDispatched,
+    clearDispatched,
+    startFreshRfq,
     clearAll,
   } = useCart();
-
-  const [formData, setFormData] = useState<ProjectInformation>({
-    fullName: "",
-    companyName: "",
-    phone: "",
-    email: "",
-    projectLocation: "Jeddah / KSA",
-    projectName: "",
-    additionalNotes: "",
-  });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
+  const submitCooldownRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isSubmittingRef = React.useRef(false);
 
-  // Load saved customer info from localStorage
   useEffect(() => {
-    const saved = getStoredCustomerInfo();
-    if (saved) {
-      setFormData(saved);
-    }
+    return () => {
+      if (submitCooldownRef.current) clearTimeout(submitCooldownRef.current);
+    };
   }, []);
 
   const handleFormChange = (field: keyof ProjectInformation, value: string) => {
-    setFormData((prev) => {
-      const next = { ...prev, [field]: value };
-      saveStoredCustomerInfo(next);
-      return next;
-    });
+    updateCustomerField(field, value);
   };
 
   const showToast = (msg: string) => {
@@ -106,6 +97,7 @@ export default function CartPage() {
 
   const handleWhatsAppSubmission = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmittingRef.current || isSubmitting) return;
     setErrorMessage("");
 
     if (!formData.fullName.trim() || !formData.companyName.trim() || !formData.phone.trim() || !formData.email.trim()) {
@@ -129,12 +121,19 @@ export default function CartPage() {
       return;
     }
 
+    isSubmittingRef.current = true;
     saveStoredCustomerInfo(formData);
     setIsSubmitting(true);
     const targetUrl = generateWhatsAppRFQUrl(items, formData, rfqReference, isRtl);
     openWhatsApp(targetUrl);
+    markDispatched();
     showToast(isRtl ? "جاري تحويلك إلى واتساب الهندسي..." : "Opening WhatsApp Engineering Desk...");
-    setTimeout(() => setIsSubmitting(false), 1500);
+    if (submitCooldownRef.current) clearTimeout(submitCooldownRef.current);
+    submitCooldownRef.current = setTimeout(() => {
+      isSubmittingRef.current = false;
+      setIsSubmitting(false);
+      submitCooldownRef.current = null;
+    }, 3000);
   };
 
   return (
@@ -237,7 +236,44 @@ export default function CartPage() {
             </FadeReveal>
           ) : (
             /* POPULATED RFQ WORKSPACE */
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
+            <div className="space-y-8">
+              {dispatchedAt && (
+                <div
+                  role="status"
+                  className="border border-accent-copper bg-[#1A3A36] text-bone p-5 sm:p-6 space-y-4 font-tech shadow-lg"
+                >
+                  <p className="font-body text-sm sm:text-base text-bone leading-relaxed">
+                    {copy.sentBannerText}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={startFreshRfq}
+                      className="min-h-[44px] px-5 py-2.5 bg-[#CEC49E] text-[#1A3A36] font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-bone"
+                    >
+                      {copy.startFreshRfq}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openWhatsApp(generateWhatsAppRFQUrl(items, formData, rfqReference, isRtl))
+                      }
+                      className="min-h-[44px] px-5 py-2.5 bg-transparent text-bone border border-bone/40 font-bold text-xs uppercase tracking-wider hover:border-[#CEC49E] hover:text-[#CEC49E] transition-colors focus:outline-none focus:ring-2 focus:ring-[#CEC49E]"
+                    >
+                      {copy.sendAgainWhatsApp}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={clearDispatched}
+                      className="min-h-[44px] px-3 py-2 text-xs text-[#9DB0A9] hover:text-bone underline uppercase tracking-wider transition-colors focus:outline-none focus:ring-2 focus:ring-[#CEC49E]"
+                    >
+                      {copy.keepEditingRequest}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
               {/* LEFT 7-COL: QUOTATION ITEMS SCHEDULE */}
               <div className="lg:col-span-7 space-y-6">
                 <div className="flex flex-wrap items-center justify-between pb-3 border-b border-bone-border gap-2">
@@ -520,6 +556,7 @@ export default function CartPage() {
                   </form>
                 </FadeReveal>
               </div>
+            </div>
             </div>
           )}
         </Container>

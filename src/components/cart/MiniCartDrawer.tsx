@@ -110,12 +110,14 @@ const MiniCartRow = memo(function MiniCartRow({
 export default function MiniCartDrawer({ locale }: MiniCartDrawerProps) {
   const {
     items,
+    dispatchedAt,
     totalQuantity,
     lastAddedProduct,
     miniCartOpen,
     closeMiniCart,
     removeItem,
     updateQuantity,
+    startFreshRfq,
   } = useCart();
 
   const isRtl = locale === "ar";
@@ -192,6 +194,23 @@ export default function MiniCartDrawer({ locale }: MiniCartDrawerProps) {
             ✕
           </button>
         </div>
+
+        {/* SENT / DISPATCHED BANNER */}
+        {dispatchedAt && items.length > 0 && (
+          <div
+            role="status"
+            className="px-6 py-4 bg-carbon-surface border-b border-accent-copper/50 space-y-3 text-xs"
+          >
+            <p className="text-bone font-body leading-relaxed">{copy.sentBannerText}</p>
+            <button
+              type="button"
+              onClick={startFreshRfq}
+              className="w-full min-h-[44px] px-4 py-2.5 bg-accent-copper text-carbon font-bold uppercase tracking-wider hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-bone"
+            >
+              {copy.startFreshRfq}
+            </button>
+          </div>
+        )}
 
         {/* RECENT ADD NOTIFICATION CALLOUT */}
         {lastAddedProduct && (

@@ -47,10 +47,12 @@ export default function StickyPurchasePanel({ product, locale }: StickyPurchaseP
     }
 
     const cleanSpec = sanitizeSpec(spec);
-    addItem(product, quantity, openDrawer, cleanSpec || undefined);
+    const addedNow = addItem(product, quantity, openDrawer, cleanSpec || undefined);
     setSpecError(null);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 2000);
+    if (addedNow) {
+      setAdded(true);
+      setTimeout(() => setAdded(false), 2000);
+    }
   };
 
   const increment = () => setQuantity((prev) => prev + 1);
