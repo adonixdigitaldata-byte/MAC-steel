@@ -96,28 +96,90 @@ export default function ContactPage() {
 
               <div className="space-y-4 font-tech text-xs border-t border-bone-border pt-6 text-accent-mineral">
                 <div className="group/item">
-                  <span className="block text-[9px] opacity-60 uppercase mb-0.5">DIRECT WHATSAPP CHANNEL</span>
+                  <span className="block text-[9px] opacity-60 uppercase mb-1.5">
+                    {isRtl ? "القناة الفورية" : "DIRECT WHATSAPP CHANNEL"}
+                  </span>
                   <a
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold text-carbon block hover:text-accent-copper transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-carbon text-bone font-bold text-[11px] uppercase tracking-wider hover:bg-accent-copper hover:text-carbon transition-colors"
                   >
-                    {SITE_CONFIG.whatsappNumber}
+                    <span>{isRtl ? "تواصل عبر واتساب" : "Chat on WhatsApp"}</span>
                   </a>
                 </div>
                 <div>
-                  <span className="block text-[9px] opacity-60 uppercase mb-0.5">DIRECT SPECIFIER EMAIL</span>
-                  <a
-                    href={`mailto:${SITE_CONFIG.contactEmail}`}
-                    className="font-bold text-carbon block hover:text-accent-copper transition-colors"
-                  >
-                    {SITE_CONFIG.contactEmail}
-                  </a>
+                  <span className="block text-[9px] opacity-60 uppercase mb-1">
+                    {isRtl ? "البريد الإلكتروني" : "EMAIL"}
+                  </span>
+                  <div className="space-y-1" dir="ltr">
+                    <a
+                      href={`mailto:${SITE_CONFIG.emails.info}`}
+                      className="font-bold text-carbon block hover:text-accent-copper transition-colors text-start"
+                    >
+                      {SITE_CONFIG.emails.info}
+                    </a>
+                    <a
+                      href={`mailto:${SITE_CONFIG.emails.sales}`}
+                      className="font-bold text-carbon block hover:text-accent-copper transition-colors text-start"
+                    >
+                      {SITE_CONFIG.emails.sales}
+                    </a>
+                  </div>
                 </div>
-                <div>
-                  <span className="block text-[9px] opacity-60 uppercase mb-0.5">FABRICATION FACILITY</span>
-                  <span className="font-bold text-carbon block">{SITE_CONFIG.location[locale]}</span>
+                <div className="pt-2 border-t border-bone-border/70">
+                  <span className="block text-[9px] opacity-60 uppercase mb-3">
+                    {isRtl ? "مواقعنا" : "OUR LOCATIONS"}
+                  </span>
+                  <div className="space-y-3">
+                    {(
+                      [
+                        SITE_CONFIG.locations.factory,
+                        SITE_CONFIG.locations.headOffice,
+                        SITE_CONFIG.locations.branch,
+                      ] as const
+                    ).map((loc) => (
+                      <div
+                        key={loc.label.en}
+                        className="p-3 bg-bone/60 border border-bone-border space-y-1.5"
+                      >
+                        <div className="font-bold text-carbon uppercase text-[11px]">
+                          {loc.label[locale]}
+                        </div>
+                        <p dir="ltr" className="text-[11px] text-accent-mineral text-start leading-relaxed">
+                          {loc.addressAr ?? loc.address}
+                        </p>
+                        {"phones" in loc && loc.phones && (
+                          <div className="pt-0.5">
+                            <span className="block text-[9px] opacity-60 uppercase mb-0.5">
+                              {isRtl ? "الهاتف" : "PHONE"}
+                            </span>
+                            <div className="flex flex-wrap gap-x-3 gap-y-1" dir="ltr">
+                              {loc.phones.map((phone) => (
+                                <a
+                                  key={phone}
+                                  href={`tel:${phone.replace(/\s+/g, "")}`}
+                                  className="font-bold text-carbon hover:text-accent-copper transition-colors"
+                                >
+                                  {phone}
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                        <a
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                            loc.mapQuery
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block text-[10px] font-bold uppercase tracking-wider text-accent-copper hover:underline pt-0.5"
+                        >
+                          {isRtl ? "احصل على الاتجاهات" : "Get directions"}
+                        </a>
+                      </div>
+                    ))}
+                  </div>
                 </div>
                 <div className="flex items-center space-x-2 rtl:space-x-reverse pt-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />

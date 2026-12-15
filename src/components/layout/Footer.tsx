@@ -120,17 +120,50 @@ export default function Footer({ locale }: FooterProps) {
             {isRtl ? "٠٣ / التواصل والطلب" : "03 // SPECIFIER DESK"}
           </div>
           <div className="space-y-2 text-[#4F6661] text-[11px]">
-            <div className="flex items-center space-x-2 rtl:space-x-reverse">
-              <Phone size={13} className="text-[#6B6038] shrink-0" />
-              <span className="truncate">{SITE_CONFIG.contactPhone}</span>
+            <div className="flex items-start space-x-2 rtl:space-x-reverse">
+              <Phone size={13} className="text-[#6B6038] shrink-0 mt-0.5" />
+              <div className="flex flex-col space-y-0.5" dir="ltr">
+                {SITE_CONFIG.locations.factory.phones.map((phone) => (
+                  <a
+                    key={phone}
+                    href={`tel:${phone.replace(/\s+/g, "")}`}
+                    className="hover:text-[#1A3A36] transition-colors"
+                  >
+                    {phone}
+                  </a>
+                ))}
+              </div>
             </div>
             <div className="flex items-center space-x-2 rtl:space-x-reverse">
               <Mail size={13} className="text-[#6B6038] shrink-0" />
-              <span className="truncate">{SITE_CONFIG.contactEmail}</span>
+              <a
+                href={`mailto:${SITE_CONFIG.emails.info}`}
+                dir="ltr"
+                className="truncate hover:text-[#1A3A36] transition-colors"
+              >
+                {SITE_CONFIG.emails.info}
+              </a>
             </div>
-            <div className="flex items-center space-x-2 rtl:space-x-reverse">
-              <MapPin size={13} className="text-[#6B6038] shrink-0" />
-              <span className="truncate">{SITE_CONFIG.location[locale]}</span>
+            <div className="flex items-start space-x-2 rtl:space-x-reverse">
+              <MapPin size={13} className="text-[#6B6038] shrink-0 mt-0.5" />
+              <div className="space-y-1 text-[10px] leading-snug">
+                <p>
+                  <span className="font-semibold text-[#1A3A36]">
+                    {SITE_CONFIG.locations.factory.label[locale]}:{" "}
+                  </span>
+                  <span dir="ltr" className="inline-block text-start">
+                    {SITE_CONFIG.locations.factory.addressAr ?? SITE_CONFIG.locations.factory.address}
+                  </span>
+                </p>
+                <p>
+                  <span className="font-semibold text-[#1A3A36]">
+                    {SITE_CONFIG.locations.headOffice.label[locale]}:{" "}
+                  </span>
+                  <span dir="ltr" className="inline-block text-start">
+                    {SITE_CONFIG.locations.headOffice.addressAr ?? SITE_CONFIG.locations.headOffice.address}
+                  </span>
+                </p>
+              </div>
             </div>
           </div>
           <div className="pt-2">

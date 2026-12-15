@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isValidLocale, Locale, SUPPORTED_LOCALES } from "@/config/locales";
-import { CONTACT_IS_PLACEHOLDER, SITE_CONFIG } from "@/data/config";
+import { SITE_CONFIG } from "@/data/config";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/motion";
@@ -108,23 +108,30 @@ export default async function LocaleLayout({
     },
     url: "https://metalloarabia.com",
     logo: "https://metalloarabia.com/faveicon.svg",
+    email: SITE_CONFIG.emails.info,
+    telephone: SITE_CONFIG.locations.factory.phones.map((p) => p.replace(/\s+/g, "")),
+    address: [
+      {
+        "@type": "PostalAddress",
+        streetAddress: SITE_CONFIG.locations.factory.address,
+        addressLocality: "Jeddah",
+        addressCountry: "SA",
+      },
+      {
+        "@type": "PostalAddress",
+        streetAddress: SITE_CONFIG.locations.headOffice.address,
+        addressLocality: "Jeddah",
+        postalCode: "23343",
+        addressCountry: "SA",
+      },
+    ],
     contactPoint: {
       "@type": "ContactPoint",
-      ...(!CONTACT_IS_PLACEHOLDER
-        ? {
-            telephone: SITE_CONFIG.contactPhone,
-            email: SITE_CONFIG.contactEmail,
-          }
-        : {}),
+      telephone: SITE_CONFIG.locations.factory.phones.map((p) => p.replace(/\s+/g, "")),
+      email: SITE_CONFIG.emails.info,
       contactType: "technical specifier desk",
       areaServed: "SA",
       availableLanguage: ["English", "Arabic"],
-    },
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Jeddah",
-      addressRegion: "Makkah",
-      addressCountry: "SA",
     },
   };
 

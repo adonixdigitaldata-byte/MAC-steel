@@ -117,15 +117,21 @@ export default function MobileMenu({
         <div className="grid grid-cols-1 gap-2 pt-1 text-[10px] text-accent-metal border-b border-carbon-border/40 pb-3">
           <div className="flex items-center space-x-2 rtl:space-x-reverse">
             <Phone size={12} className="text-accent-copper shrink-0" />
-            <span>{SITE_CONFIG.contactPhone}</span>
+            <a href={`tel:${SITE_CONFIG.locations.factory.phones[0].replace(/\s+/g, "")}`} dir="ltr">
+              {SITE_CONFIG.locations.factory.phones[0]}
+            </a>
           </div>
           <div className="flex items-center space-x-2 rtl:space-x-reverse">
             <Mail size={12} className="text-accent-copper shrink-0" />
-            <span>{SITE_CONFIG.contactEmail}</span>
+            <a href={`mailto:${SITE_CONFIG.emails.info}`} dir="ltr">
+              {SITE_CONFIG.emails.info}
+            </a>
           </div>
           <div className="flex items-center space-x-2 rtl:space-x-reverse">
             <MapPin size={12} className="text-accent-copper shrink-0" />
-            <span>{isRtl ? SITE_CONFIG.address.ar : SITE_CONFIG.address.en}</span>
+            <span dir="ltr" className="text-start">
+              {SITE_CONFIG.locations.factory.addressAr ?? SITE_CONFIG.locations.factory.address}
+            </span>
           </div>
         </div>
 

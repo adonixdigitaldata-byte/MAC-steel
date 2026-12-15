@@ -33,7 +33,7 @@ export const FACTORY_LOCATION = {
   id: "mac-factory",
   name: "MAC Factory",
   nameAr: "مصنع ماك",
-  subtitle: "Jeddah - Modon 3 Industrial Area",
+  subtitle: "3rd Industrial City, Jeddah MODON",
   subtitleAr: "جدة - مدينة جدة الصناعية 3 / modon",
   country: "SA" as const,
   lat: 21.35,
